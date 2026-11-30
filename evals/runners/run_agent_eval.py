@@ -12,6 +12,7 @@ from typing import Any
 from uuid import uuid4
 
 import httpx
+from business_modules import MODULES, coverage, tag_case
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -113,6 +114,10 @@ class CaseResult:
     access_scope: str = ""
     risk_level: str = ""
     judge: dict[str, Any] | None = None
+    businessModules: list[str] = field(default_factory=list)
+    moduleSource: str = ""
+    scenario: str = ""
+    evidence: list[dict[str, Any]] = field(default_factory=list)
 
 
 class LlmJudge:
@@ -474,6 +479,16 @@ def validate_run(
 ) -> None:
     add_check(result, f"{prefix}http_ok", run.http_status == 200, f"{prefix}HTTP status {run.http_status}: {run.error}")
     add_check(result, f"{prefix}sse_answer", run.answer is not None, f"{prefix}missing answer event")
+    if case.get("showEvidence"):
+        result.evidence.append({"question":case.get("question",""),"intent":run.intent,"tools":run.tools,
+            "citations":(run.answer or {}).get("citations",[]),"events":run.event_names,
+            "expectedDocuments":case.get("expectedDocumentIds",[]),"forbiddenDocuments":case.get("forbiddenDocumentIds",[])})
+    if "expectedDocumentIds" in case or "forbiddenDocumentIds" in case:
+        citations=(run.answer or {}).get("citations",[])
+        for key,present in (("expectedDocumentIds",True),("forbiddenDocumentIds",False)):
+            for doc in case.get(key,[]):
+                found=any(c.startswith(f"[KB-{doc}-") for c in citations)
+                add_check(result,f"{prefix}{key}_{doc}",found==present,f"{doc}: cited={found}, expected={present}")
 
     if "expectedIntent" in case:
         add_check(
@@ -925,7 +940,8 @@ def write_reports(summary: dict[str, Any], results: list[CaseResult], skipped: l
     payload = {
         "summary": summary,
         "results": [result.__dict__ for result in results],
-        "skipped": [{"id": case["id"], "dataset": case["_dataset"], "reason": "requiresRealModel"} for case in skipped],
+        "skipped": [{"id": case["id"], "dataset": case["_dataset"], "reason": "requiresRealModel",
+                     "businessModules":case["businessModules"],"moduleSource":case["moduleSource"],"scenario":case["category"]} for case in skipped],
         "failures": [
             {
                 "id": result.case_id,
@@ -1164,6 +1180,8 @@ def main() -> int:
     parser.add_argument("--base-url", default="http://localhost:8080")
     parser.add_argument("--timeout", type=float, default=45.0)
     parser.add_argument("--dataset", action="append", help="Dataset name without or with .jsonl; may repeat.")
+    parser.add_argument("--module",choices=MODULES,action="append",help="Select any listed business module")
+    parser.add_argument("--progress-file",type=Path,help="Write incremental case status as JSONL")
     parser.add_argument("--include-real-models", action="store_true", help="Run cases marked requiresRealModel.")
     parser.add_argument("--judge", action="store_true", help="Enable OpenAI-compatible LLM-as-a-Judge scoring.")
     parser.add_argument("--judge-base-url", default=os.getenv("JUDGE_MODEL_BASE_URL", ""))
@@ -1173,6 +1191,14 @@ def main() -> int:
     args = parser.parse_args()
 
     cases = load_cases(args.dataset)
+    for case in cases:
+        case["businessModules"],case["moduleSource"]=tag_case(case)
+    if args.module:
+        cases=[case for case in cases if set(args.module).intersection(case["businessModules"])]
+    if not cases:
+        parser.error("选定范围没有测试用例")
+    if len({case["id"] for case in cases}) != len(cases):
+        parser.error("同一批次的 case id 必须唯一")
     skipped = [
         case for case in cases if case.get("requiresRealModel") and not args.include_real_models
     ]
@@ -1185,18 +1211,28 @@ def main() -> int:
         else None
     )
     try:
-        results = [
-            evaluate_memory_case(runner, case, judge)
-            if "conversation" in case
-            else evaluate_single_case(runner, case, judge)
-            for case in executable
-        ]
+        results = []
+        def progress(event):
+            if args.progress_file:
+                with args.progress_file.open("a",encoding="utf8") as f:
+                    f.write(json.dumps(event,ensure_ascii=False)+"\n")
+        progress({"event":"start","planned":len(cases),"skipped":len(skipped)})
+        for case in executable:
+            progress({"event":"running","id":case["id"]})
+            evaluate=evaluate_memory_case if "conversation" in case else evaluate_single_case
+            result=evaluate(runner, case, judge)
+            result.businessModules=case["businessModules"]
+            result.moduleSource=case["moduleSource"]
+            result.scenario=case["category"]
+            results.append(result)
+            progress({"event":"checked","id":case["id"],"status":result.status})
     finally:
         runner.close()
         if judge:
             judge.close()
 
     summary = summarize(results, skipped)
+    summary["byBusinessModule"]=coverage(results,skipped)
     write_reports(summary, results, skipped)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0 if summary["failed"] == 0 else 1

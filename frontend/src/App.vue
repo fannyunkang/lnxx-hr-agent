@@ -179,6 +179,7 @@ const scopeText = (scope: KnowledgeChunk['scope']) => ({
         <label>密码<input v-model="password" type="password" autocomplete="current-password" /></label>
         <p v-if="loginError" class="error">{{ loginError }}</p>
         <button class="primary" :disabled="loginBusy">{{ loginBusy ? '正在验证...' : '进入 Agent' }}</button>
+        <a class="eval-link" href="./evaluation.html" target="_blank" rel="noopener">查看演示评测报告 ↗</a>
         <p class="demo-tip">演示员工：employee / employee123<br>员工二：employee2 / employee234<br>演示 HR：hr / hr123456<br>管理员：admin / admin123456</p>
       </form>
     </section>
@@ -192,6 +193,7 @@ const scopeText = (scope: KnowledgeChunk['scope']) => ({
           <button :class="{ active: view === 'chat' }" @click="navigate('chat')">◆ 智能问答</button>
           <button :class="{ active: view === 'knowledge' }" @click="navigate('knowledge')">▣ 知识库</button>
           <button :class="{ active: view === 'traces' }" @click="navigate('traces')">⌁ 执行追踪</button>
+          <a class="eval-link" href="./evaluation.html" target="_blank" rel="noopener">评测工作台 ↗</a>
         </nav>
       </div>
       <div class="user-card">
@@ -288,3 +290,7 @@ const scopeText = (scope: KnowledgeChunk['scope']) => ({
     </section>
   </main>
 </template>
+
+<style scoped>
+.eval-link { display:block; padding:10px 12px; font-weight:600; color:inherit; text-underline-offset:4px }
+</style>

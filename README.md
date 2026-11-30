@@ -99,3 +99,8 @@ npm run build
 ## 重要环境变量
 
 `CHAT_MODEL_*`、`EMBEDDING_MODEL_*`、`RERANKER_*`、`MYSQL_*`、`REDIS_*`、`MILVUS_*`、`MCP_SERVER_*`、`OCR_SERVICE_*`、`AGENT_RUNTIME`。不要提交真实 API Key。
+
+
+## 面试展示
+
+[HR 同题对照与评测入口](examples/interview/README.md)

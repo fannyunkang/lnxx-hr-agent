@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HR Agent · 同题对照</title><link rel="stylesheet" href="workbench.css">
+<header><div class="wrap"><a href="/">← 项目首页</a>　<a href="http://127.0.0.1:8765/">HR 评测台 ↗</a><h1>HR Agent 同题对照</h1><p>同一身份、同一提问、同一份演示数据。对照规则版与本机 Qwen 的回答、工具和 Trace。</p></div></header>
+<main><aside><h2>对照设置</h2><label for="suite">测试场景</label><select id="suite"><option value="leave">假期 · 原问与改写</option><option value="payroll">薪酬 · HR 与员工权限</option><option value="memory">假期 · 两轮上下文</option></select><label for="repeats">每个用例每种模型的运行次数</label><select id="repeats"><option value="1">1 次</option><option value="3">3 次</option></select><button class="primary" id="run">运行同题对照</button><p id="error" class="error" role="alert"></p><hr><label for="history">查看已完成批次</label><select id="history"><option value="">选择实测记录</option></select></aside>
+<section><div class="banner"><h2 id="title">准备就绪</h2><p id="progress" role="status"></p><p id="stats" class="good"></p></div><div id="results"></div></section></main>
+<script src="common.js"></script><script src="hr.js"></script></html>

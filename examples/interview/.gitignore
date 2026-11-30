@@ -1,0 +1,9 @@
+__pycache__/
+hr-run/*.args
+hr-run/*.log
+hr-run/compiled/
+hr-run/pair-stack/
+hr-run/pairs/*
+!hr-run/pairs/54c0e78fb9ad4d60b2f9e21bfca52fcb/
+!hr-run/pairs/7b42c653a01344d0968ee66e4f7f94a9/
+!hr-run/pairs/d9ff1abeef6e4c6eb6f267ea72e06e55/

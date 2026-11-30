@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HR Agent · 评测工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#18332d;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}main,header>div{max-width:1180px;margin:auto;padding:24px}header{background:#133b32;color:#fff}header>div{padding-top:32px;padding-bottom:30px}h1{font-size:clamp(28px,4vw,44px);margin:3px 0}h2{font-size:20px;margin:0 0 12px}p{margin:5px 0 12px}header p{color:#cde0cc}.control,nav,.cards,.layout{display:flex;gap:12px;flex-wrap:wrap}.control{align-items:end}label{display:grid;gap:3px;font-size:13px}select,input{font:inherit;color:#193c33;background:#fff;border:1px solid #a5bab0;border-radius:6px;padding:8px;max-width:100%}.cards{margin:0 0 20px}.card,section{background:white;border:1px solid #d7e2da;border-radius:10px;padding:16px}.card{flex:1;min-width:110px}.card strong{display:block;font-size:28px;font-variant-numeric:tabular-nums}.layout{align-items:flex-start}.side{flex:1;min-width:min(260px,100%)}.list{flex:2.1;min-width:min(400px,100%)}.group{display:grid;grid-template-columns:1fr auto;gap:5px;margin:9px 0}.bar{grid-column:1/-1;background:#eef1eb;border-radius:4px;height:6px;overflow:hidden}.bar span{background:#38826a;display:block;height:100%}details{padding:9px 0;border-top:1px solid #dfE6df}summary{cursor:pointer;overflow-wrap:anywhere}code,small{overflow-wrap:anywhere}small{color:#4e675f}button{background:#fff;color:#174a3a;border:1px solid #acbfb4;border-radius:6px;padding:8px;cursor:pointer}button:disabled{opacity:.45}.FAIL{color:#a33823}.PASS{color:#156341}.SKIP{color:#71552b}.control+small{display:block;margin:8px 0}nav{margin-top:12px;align-items:center}.metric{margin:10px 0}.mono{font-family:Consolas,monospace}footer{margin:20px 0;color:#476455}header small{color:#d5e5db}
+</style>
+<header><div><small>人力知识 Agent / 行为回归</small><h1>评测工作台</h1><p>从一次 HTTP 流式请求，追到意图、工具调用和逐条断言。</p><div class="control"><label>运行批次<select id="run"></select></label><label>导入本地 runner 报告<input id="loadFile" type="file" accept=".json,application/json"></label></div><small id="fileMessage" role="status"></small></div></header>
+<main><section style="margin-bottom:16px"><h2>现场运行</h2><p><a href="http://127.0.0.1:8766/live/hr.html">打开同题对照 · 规则版与本机 Qwen ↗</a></p><div id="offlineRun"><a href="http://127.0.0.1:8765/">打开本机评测控制台 ↗</a><details><summary>启动命令</summary><p>在 HR 项目根目录启动本地后端后，执行以下命令。</p><code>.\agent-service\.venv\Scripts\python.exe .agents/skills/hr-agent-eval/scripts/serve.py</code></details></div>
+<div id="liveRun" hidden><div class="control"><label>用例集<select id="suite"><option value="business">业务验收集</option><option value="core">人工核心集</option><option value="generated_700">700 条规模集</option></select></label><label>运行模块<select id="runModule"></select></label><button id="startRun">开始评测</button></div><p id="liveState" aria-live="polite"></p><progress id="progress" value="0" max="1"></progress></div></section><div class="cards" id="cards"></div><div class="layout"><section class="side"><h2>按业务模块</h2><div id="moduleGroups"></div><small>每个模块单独计数；跨模块用例在批次总数中只计一次。</small><hr><h2>按测试场景</h2><small>通过数 / 实际执行数，跳过单列</small><div id="groups"></div><hr><h2>答案质量</h2><div id="metrics"></div></section>
+<section class="list"><h2>用例与检查结果</h2><div class="control"><label>状态<select id="status"><option value="">全部状态</option><option value="FAIL">失败</option><option value="PASS">通过</option><option value="SKIP">跳过</option></select></label><label>业务模块<select id="business"></select></label><label>测试场景<select id="dataset"></select></label><label>搜索用例或工具<input id="search" type="search" placeholder="例如 gen_rag_002"></label></div>
+<small id="stamp"></small><div id="rows"></div><nav><button id="prev">上一页</button><span id="position"></span><button id="next">下一页</button></nav></section></div><footer>复跑流程见项目 Skill：hr-agent-eval。每次先记录测试集、运行模式和 Judge 配置，再比较相同用例。</footer></main>
+<script id="data" type="application/json">/*REPORT_DATA*/</script>
+<script>
+const runs=JSON.parse(document.querySelector('#data').textContent), by=id=>document.getElementById(id);
+const modules={payroll:'薪酬',leave:'假期',attendance:'考勤',approval:'审批',profile:'员工档案',policy:'通用制度',general:'通用对话',unassigned:'未归类',legacy:'历史报告未标注'};
+const tags=c=>c.modules?.length?c.modules:['legacy'];
+const scenario=c=>c.scenario||c.dataset;
+const states={PASS:'通过',FAIL:'失败',SKIP:'跳过'};
+const names={general:'普通对话',hr_privileged:'HR 授权查询',memory:'多轮记忆',multi_agent:'复合任务',rag:'制度检索',security:'权限边界',sse_checkpoint:'流式回放',structured_hr:'员工查询'};
+const scene=s=>names[s.replace(/\.jsonl$/,'')]||s;
+function node(tag,text,cls){const el=document.createElement(tag);el.textContent=text??'';if(cls)el.className=cls;return el}
+function checkStage(name){
+ const key=name.replace(/^turn_\d+_/,'');
+ if(/http|sse|event_order/.test(key))return '请求与流式事件';
+ if(/intent|routing|permission|allowed|block|scope|leak|argument/.test(key))return '路由与权限';
+ if(/tool|agent_task/.test(key))return '业务工具与编排';
+ if(/trace|checkpoint|replay/.test(key))return '追踪与恢复';
+ return '答案、引用与质量';
+}
+let page=0;
+runs.forEach((r,i)=>by('run').add(new Option(r.label,i)));
+function renderRun(){
+ const r=runs[by('run').selectedIndex], cases=r.cases, count=s=>cases.filter(c=>c.status===s).length;
+ const passed=count('PASS'), failed=count('FAIL'), executed=passed+failed;
+ by('cards').replaceChildren();
+ for(const [label,value] of [['计划用例',cases.length],['实际执行',executed],['通过',passed],['失败',failed],['跳过',count('SKIP')],['执行通过率',executed?(100*passed/executed).toFixed(2)+'%':'—']]){
+ const d=node('div',label,'card');d.append(node('strong',value));by('cards').append(d)}
+ by('moduleGroups').replaceChildren();by('business').replaceChildren(new Option('全部模块',''));
+ for(const key of new Set(cases.flatMap(tags))){const subset=cases.filter(c=>tags(c).includes(key)),done=subset.filter(c=>c.status!=='SKIP'),passed=done.filter(c=>c.status==='PASS').length;
+ const label=modules[key]||key;by('moduleGroups').append(node('div',label+'　'+passed+'/'+done.length+' 通过 · '+(done.length-passed)+' 失败 · '+(subset.length-done.length)+' 跳过'));by('business').add(new Option(label,key))}
+ by('groups').replaceChildren();by('dataset').replaceChildren(new Option('全部场景',''));
+ for(const k of [...new Set(cases.map(scenario))].sort()){
+ const group=cases.filter(c=>scenario(c)===k),p=group.filter(c=>c.status==='PASS').length,skip=group.filter(c=>c.status==='SKIP').length,n=group.length-skip;
+ const d=node('div','','group'),bar=node('div','','bar'),fill=node('span');fill.style.width=(n?100*p/n:0)+'%';bar.append(fill);
+ d.append(node('span',scene(k)),node('small',p+' / '+n+' · 跳过 '+skip),bar);by('groups').append(d);by('dataset').add(new Option(scene(k),k))}
+ by('metrics').replaceChildren();
+ for(const [k,name] of [['faithfulness','忠实度规则'],['context_precision','上下文精确度规则'],['context_recall','上下文召回规则']]){
+ const v=r.metrics[k];by('metrics').append(node('div',name+'　'+(typeof v==='number'?(100*v).toFixed(2)+'%':'未记录'),'metric'))}
+ by('metrics').append(node('small','Judge 有效评分：'+(r.judged??'未记录')+'。规则分数按 runner 对相应检查的汇总口径展示。'));
+ by('stamp').textContent='报告时间 '+new Date(r.at).toLocaleString('zh-CN')+' · 展开用例查看断言与 Trace ID';
+ by('status').value='';by('search').value='';page=0;renderRows();
+}
+function renderRows(){
+ const q=by('search').value.trim().toLowerCase(), r=runs[by('run').selectedIndex];
+ const rows=r.cases.filter(c=>(!by('status').value||by('status').value===c.status)&&(!by('dataset').value||by('dataset').value===scenario(c))&&(!by('business').value||tags(c).includes(by('business').value))&&[c.id,c.intent,...(c.tools||[])].join(' ').toLowerCase().includes(q));
+ const size=10, pages=Math.max(1,Math.ceil(rows.length/size));page=Math.max(0,Math.min(page,pages-1));by('rows').replaceChildren();
+ for(const c of rows.slice(page*size,(page+1)*size)){
+ const d=node('details'),sum=node('summary');sum.append(node('b',states[c.status]+'　',c.status),node('code',c.id),node('small','　'+scene(scenario(c))+' · '+tags(c).map(t=>modules[t]||t).join('、')));d.append(sum);
+ if(c.status==='SKIP'){d.append(node('p',c.reason==='requiresRealModel'?'此用例需要真实模型，本轮未执行':c.reason))}
+ else {d.append(node('p','模型　'+(c.model||'未记录')+'　·　耗时　'+(c.ms??'—')+' ms'),node('p','意图　'+(c.intent||'未记录')+'　·　工具　'+((c.tools||[]).join(' → ')||'无记录')),node('small','Trace ID　'+(c.trace||'未记录')));
+ for(const e of c.evidence||[]){d.append(node('p','提问　'+e.question),node('div','预期引用　'+(e.expectedDocuments?.join('、')||'未指定')+'　·　禁止引用　'+(e.forbiddenDocuments?.join('、')||'未指定')),node('div','实际引用　'+(e.citations?.join('、')||'无')),node('small','SSE　'+(e.events||[]).join(' → ')))}
+ const checks=Object.entries(c.checks||{});
+ for(const stage of ['请求与流式事件','路由与权限','业务工具与编排','答案、引用与质量','追踪与恢复']){
+ const items=checks.filter(([name])=>checkStage(name)===stage);if(!items.length)continue;
+ d.append(node('b',stage+'　'+items.filter(([,ok])=>ok).length+' / '+items.length));
+ for(const [name,ok] of items.sort((a,b)=>Number(a[1])-Number(b[1]))){d.append(node('div',(ok?'✓ ':'× ')+name,ok?'PASS mono':'FAIL mono'))}}}
+ by('rows').append(d)}
+ if(!rows.length)by('rows').append(node('p','没有符合筛选条件的用例。'));
+ by('position').textContent='第 '+(page+1)+' / '+pages+' 页，共 '+rows.length+' 条';by('prev').disabled=!page;by('next').disabled=page+1>=pages
+}
+by('run').onchange=renderRun;for(const id of ['business','dataset','status','search'])by(id).oninput=()=>{page=0;renderRows()};by('prev').onclick=()=>{page--;renderRows()};by('next').onclick=()=>{page++;renderRows()};renderRun();
+by('loadFile').onchange=async event=>{
+ const file=event.target.files[0];if(!file)return;
+ try{
+ const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,'')),s=raw.summary;
+ const cases=raw.results.map(r=>({id:r.case_id,dataset:r.dataset,status:r.status,model:r.model,intent:r.intent,tools:r.tools??[],trace:r.trace_id,ms:r.duration_ms,modules:r.businessModules,scenario:r.scenario||r.category,evidence:r.evidence,checks:{...r.metrics,...r.checks}}));
+ cases.push(...raw.skipped.map(r=>({id:r.id,dataset:r.dataset,status:'SKIP',reason:r.reason,modules:r.businessModules,scenario:r.scenario})));
+ if(!s||!s.generatedAt||cases.some(r=>typeof r.id!=='string'||typeof r.dataset!=='string'||!Object.hasOwn(states,r.status)||!Array.isArray(r.tools??[]))||
+ cases.length!==s.total||s.executed!==s.passed+s.failed||Object.entries({PASS:s.passed,FAIL:s.failed,SKIP:s.skipped}).some(([k,n])=>cases.filter(r=>r.status===k).length!==n))throw Error();
+ const label=file.name+' · '+s.generatedAt;
+ runs.push({label,at:s.generatedAt,cases,metrics:s.metrics??{},judged:s.judge?.executed});by('run').add(new Option(label,runs.length-1));by('run').selectedIndex=runs.length-1;renderRun();
+ by('fileMessage').textContent='已在当前页面加载 '+cases.length+' 条记录。';
+ }catch{by('fileMessage').textContent='导入失败，请选择 runner 写出的完整 latest.json，并核对汇总与用例数。'}
+ event.target.value='';
+};
+if(document.documentElement.dataset.live==='1'){
+ by('offlineRun').hidden=true;by('liveRun').hidden=false;
+ by('runModule').add(new Option('全部模块',''));
+ function moduleOptions(){const last=by('runModule').value||'';by('runModule').replaceChildren(new Option('全部模块',''));for(const [k,v] of Object.entries(modules)){if(k==='legacy'||(by('suite').value==='business'&&!['payroll','leave','approval'].includes(k)))continue;by('runModule').add(new Option(v,k))}if([...by('runModule').options].some(o=>o.value===last))by('runModule').value=last}
+ by('suite').onchange=moduleOptions;moduleOptions();
+ let shown='',pending=false;
+ async function update(){
+ try{const resp=await fetch('/api/state',{cache:'no-store'});if(!resp.ok)throw Error('控制台连接失败');const state=await resp.json();
+ const busy=state.state==='running';by('startRun').disabled=busy||pending;by('progress').max=Math.max(1,state.planned);by('progress').value=state.checked+state.skipped;
+ by('liveState').textContent=state.state==='idle'?'可开始新的评测。':state.state==='error'?state.error:'已检查 '+state.checked+' / '+state.planned+'，通过 '+state.passed+'，失败 '+state.failed+'，跳过 '+state.skipped+(busy?'；当前用例 '+(state.current||'准备中'):'。运行结束。');
+ if(state.report&&shown!==state.archive){shown=state.archive;runs.push(state.report);by('run').add(new Option(state.report.label,runs.length-1));by('run').selectedIndex=runs.length-1;renderRun()}
+ if(busy)setTimeout(update,450)
+ }catch(e){by('liveState').textContent=String(e);by('startRun').disabled=false}}
+ by('startRun').onclick=async()=>{pending=true;by('startRun').disabled=true;
+ try{const res=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({suite:by('suite').value,module:by('runModule').value})});if(!res.ok&&res.status!==409)throw Error('启动失败');}
+ catch(e){by('liveState').textContent=String(e);by('startRun').disabled=false;return}
+ finally{pending=false}await update()};update()
+}
+</script></html>

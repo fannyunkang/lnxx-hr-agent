@@ -77,6 +77,7 @@ public class KnowledgeService {
         String text = chunk.title() + chunk.content();
         int score = terms.stream().mapToInt(term -> text.contains(term) ? 1 : 0).sum();
         if (query.contains("年假") && text.contains("年假")) score += 3;
+        if ((query.contains("请假") || query.contains("休假")) && chunk.title().contains("休假")) score += 3;
         if ((query.contains("考勤") || query.contains("迟到")) && text.contains("考勤")) score += 3;
         if ((query.contains("弹性") || query.contains("上班")) && text.contains("弹性")) score += 3;
         return score;
