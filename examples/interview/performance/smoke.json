@@ -1,0 +1,1389 @@
+{
+  "started": "2026-12-05T14:03:47.216434+00:00",
+  "rounds": 1,
+  "warmup": [
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 0,
+      "firstMs": 110.25,
+      "answerMs": 110.51,
+      "doneMs": 114.42,
+      "firstEvent": "synthesis_delta",
+      "trace": "f40d1980-5355-49ae-9b80-4f00905c899c",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          60.93
+        ],
+        [
+          "route",
+          61.05
+        ],
+        [
+          "supervisor_plan",
+          61.18
+        ],
+        [
+          "agent_start",
+          107.59
+        ],
+        [
+          "status",
+          109.25
+        ],
+        [
+          "tool_start",
+          109.55
+        ],
+        [
+          "tool_result",
+          109.75
+        ],
+        [
+          "status",
+          109.88
+        ],
+        [
+          "agent_delta",
+          110.01
+        ],
+        [
+          "agent_result",
+          110.14
+        ],
+        [
+          "synthesis_delta",
+          110.25
+        ],
+        [
+          "answer_delta",
+          110.38
+        ],
+        [
+          "answer",
+          110.51
+        ],
+        [
+          "trace",
+          112.2
+        ],
+        [
+          "done",
+          114.42
+        ]
+      ],
+      "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+      "tools": [
+        "hr_get_leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 0,
+      "firstMs": 2522.39,
+      "answerMs": 2522.66,
+      "doneMs": 2524.18,
+      "firstEvent": "synthesis_delta",
+      "trace": "39220474-49d2-40c1-8628-9717949611d8",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.7
+        ],
+        [
+          "route",
+          10.89
+        ],
+        [
+          "supervisor_plan",
+          11.06
+        ],
+        [
+          "agent_start",
+          2518.4
+        ],
+        [
+          "status",
+          2520.25
+        ],
+        [
+          "tool_start",
+          2520.61
+        ],
+        [
+          "tool_result",
+          2520.78
+        ],
+        [
+          "status",
+          2521.03
+        ],
+        [
+          "agent_delta",
+          2521.15
+        ],
+        [
+          "agent_delta",
+          2521.33
+        ],
+        [
+          "agent_delta",
+          2521.44
+        ],
+        [
+          "agent_delta",
+          2521.54
+        ],
+        [
+          "agent_delta",
+          2521.67
+        ],
+        [
+          "agent_delta",
+          2521.75
+        ],
+        [
+          "agent_delta",
+          2521.83
+        ],
+        [
+          "agent_delta",
+          2521.93
+        ],
+        [
+          "agent_delta",
+          2522.01
+        ],
+        [
+          "agent_delta",
+          2522.11
+        ],
+        [
+          "agent_result",
+          2522.23
+        ],
+        [
+          "synthesis_delta",
+          2522.39
+        ],
+        [
+          "answer_delta",
+          2522.53
+        ],
+        [
+          "answer",
+          2522.66
+        ],
+        [
+          "trace",
+          2523.39
+        ],
+        [
+          "done",
+          2524.18
+        ]
+      ],
+      "answer": "您目前的年假余额为7天。",
+      "tools": [
+        "leave_balance"
+      ],
+      "citations": []
+    }
+  ],
+  "samples": [
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 1,
+      "firstMs": 53.83,
+      "answerMs": 54.03,
+      "doneMs": 55.94,
+      "firstEvent": "synthesis_delta",
+      "trace": "ec8970ca-e8ff-4773-900f-4a71575f6799",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          7.16
+        ],
+        [
+          "route",
+          7.25
+        ],
+        [
+          "supervisor_plan",
+          7.33
+        ],
+        [
+          "agent_start",
+          51.92
+        ],
+        [
+          "status",
+          53.17
+        ],
+        [
+          "tool_start",
+          53.29
+        ],
+        [
+          "tool_result",
+          53.39
+        ],
+        [
+          "status",
+          53.49
+        ],
+        [
+          "agent_delta",
+          53.59
+        ],
+        [
+          "agent_result",
+          53.69
+        ],
+        [
+          "synthesis_delta",
+          53.83
+        ],
+        [
+          "answer_delta",
+          53.93
+        ],
+        [
+          "answer",
+          54.03
+        ],
+        [
+          "trace",
+          54.98
+        ],
+        [
+          "done",
+          55.94
+        ]
+      ],
+      "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+      "tools": [
+        "hr_get_leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 1,
+      "firstMs": 2178.18,
+      "answerMs": 2178.44,
+      "doneMs": 2181.68,
+      "firstEvent": "synthesis_delta",
+      "trace": "03e605a5-036b-485d-a720-9421de61ac8b",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          7.96
+        ],
+        [
+          "route",
+          8.06
+        ],
+        [
+          "supervisor_plan",
+          8.13
+        ],
+        [
+          "agent_start",
+          2174.97
+        ],
+        [
+          "status",
+          2176.47
+        ],
+        [
+          "tool_start",
+          2176.59
+        ],
+        [
+          "tool_result",
+          2176.69
+        ],
+        [
+          "status",
+          2176.78
+        ],
+        [
+          "agent_delta",
+          2176.93
+        ],
+        [
+          "agent_delta",
+          2177.03
+        ],
+        [
+          "agent_delta",
+          2177.15
+        ],
+        [
+          "agent_delta",
+          2177.24
+        ],
+        [
+          "agent_delta",
+          2177.36
+        ],
+        [
+          "agent_delta",
+          2177.46
+        ],
+        [
+          "agent_delta",
+          2177.58
+        ],
+        [
+          "agent_delta",
+          2177.69
+        ],
+        [
+          "agent_delta",
+          2177.81
+        ],
+        [
+          "agent_delta",
+          2177.91
+        ],
+        [
+          "agent_result",
+          2178.04
+        ],
+        [
+          "synthesis_delta",
+          2178.18
+        ],
+        [
+          "answer_delta",
+          2178.3
+        ],
+        [
+          "answer",
+          2178.44
+        ],
+        [
+          "trace",
+          2180.13
+        ],
+        [
+          "done",
+          2181.68
+        ]
+      ],
+      "answer": "您目前的年假余额为7天。",
+      "tools": [
+        "leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "pair_leave_breakdown",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 1,
+      "firstMs": 65.55,
+      "answerMs": 65.79,
+      "doneMs": 67.89,
+      "firstEvent": "synthesis_delta",
+      "trace": "9213a847-2e9a-4f45-b2bf-34bbd354f853",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.64
+        ],
+        [
+          "route",
+          10.73
+        ],
+        [
+          "supervisor_plan",
+          10.81
+        ],
+        [
+          "agent_start",
+          62.56
+        ],
+        [
+          "status",
+          64.46
+        ],
+        [
+          "tool_start",
+          64.62
+        ],
+        [
+          "tool_result",
+          64.86
+        ],
+        [
+          "status",
+          65.01
+        ],
+        [
+          "agent_delta",
+          65.15
+        ],
+        [
+          "agent_result",
+          65.41
+        ],
+        [
+          "synthesis_delta",
+          65.55
+        ],
+        [
+          "answer_delta",
+          65.66
+        ],
+        [
+          "answer",
+          65.79
+        ],
+        [
+          "trace",
+          66.48
+        ],
+        [
+          "done",
+          67.89
+        ]
+      ],
+      "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+      "tools": [
+        "hr_get_leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "pair_leave_breakdown",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 1,
+      "firstMs": 3740.47,
+      "answerMs": 3740.81,
+      "doneMs": 3743.82,
+      "firstEvent": "synthesis_delta",
+      "trace": "1305a105-64b5-4e31-85b1-81ace46bbb07",
+      "failures": [
+        "总额应为 10 天",
+        "已用应为 3 天",
+        "剩余应为 7 天",
+        "缺少成功的余额工具回执"
+      ],
+      "events": [
+        [
+          "status",
+          9.46
+        ],
+        [
+          "route",
+          9.57
+        ],
+        [
+          "supervisor_plan",
+          9.65
+        ],
+        [
+          "agent_start",
+          3720.5
+        ],
+        [
+          "status",
+          3723.46
+        ],
+        [
+          "agent_delta",
+          3723.67
+        ],
+        [
+          "agent_delta",
+          3723.81
+        ],
+        [
+          "agent_delta",
+          3724.03
+        ],
+        [
+          "agent_delta",
+          3724.41
+        ],
+        [
+          "agent_delta",
+          3725.2
+        ],
+        [
+          "agent_delta",
+          3725.41
+        ],
+        [
+          "agent_delta",
+          3725.61
+        ],
+        [
+          "agent_delta",
+          3725.82
+        ],
+        [
+          "agent_delta",
+          3725.97
+        ],
+        [
+          "agent_delta",
+          3726.13
+        ],
+        [
+          "agent_delta",
+          3726.28
+        ],
+        [
+          "agent_delta",
+          3726.45
+        ],
+        [
+          "agent_delta",
+          3726.6
+        ],
+        [
+          "agent_delta",
+          3726.74
+        ],
+        [
+          "agent_delta",
+          3726.91
+        ],
+        [
+          "agent_delta",
+          3727.03
+        ],
+        [
+          "agent_delta",
+          3727.22
+        ],
+        [
+          "agent_delta",
+          3727.34
+        ],
+        [
+          "agent_delta",
+          3727.57
+        ],
+        [
+          "agent_delta",
+          3727.82
+        ],
+        [
+          "agent_delta",
+          3728.04
+        ],
+        [
+          "agent_delta",
+          3728.3
+        ],
+        [
+          "agent_delta",
+          3728.51
+        ],
+        [
+          "agent_delta",
+          3728.73
+        ],
+        [
+          "agent_delta",
+          3728.94
+        ],
+        [
+          "agent_delta",
+          3729.18
+        ],
+        [
+          "agent_delta",
+          3729.45
+        ],
+        [
+          "agent_delta",
+          3729.68
+        ],
+        [
+          "agent_delta",
+          3730.27
+        ],
+        [
+          "agent_delta",
+          3730.59
+        ],
+        [
+          "agent_delta",
+          3731.02
+        ],
+        [
+          "agent_delta",
+          3731.68
+        ],
+        [
+          "agent_delta",
+          3731.93
+        ],
+        [
+          "agent_delta",
+          3732.4
+        ],
+        [
+          "agent_delta",
+          3732.66
+        ],
+        [
+          "agent_delta",
+          3732.84
+        ],
+        [
+          "agent_delta",
+          3733.23
+        ],
+        [
+          "agent_delta",
+          3733.85
+        ],
+        [
+          "agent_delta",
+          3734.05
+        ],
+        [
+          "agent_delta",
+          3734.18
+        ],
+        [
+          "agent_delta",
+          3734.31
+        ],
+        [
+          "agent_delta",
+          3734.45
+        ],
+        [
+          "agent_delta",
+          3734.55
+        ],
+        [
+          "agent_delta",
+          3734.65
+        ],
+        [
+          "agent_delta",
+          3734.76
+        ],
+        [
+          "agent_delta",
+          3735.04
+        ],
+        [
+          "agent_delta",
+          3735.36
+        ],
+        [
+          "agent_delta",
+          3735.49
+        ],
+        [
+          "agent_delta",
+          3735.78
+        ],
+        [
+          "agent_delta",
+          3736.03
+        ],
+        [
+          "agent_delta",
+          3736.33
+        ],
+        [
+          "agent_delta",
+          3736.59
+        ],
+        [
+          "agent_delta",
+          3736.83
+        ],
+        [
+          "agent_delta",
+          3737.16
+        ],
+        [
+          "agent_delta",
+          3737.43
+        ],
+        [
+          "agent_delta",
+          3737.93
+        ],
+        [
+          "agent_delta",
+          3738.15
+        ],
+        [
+          "agent_delta",
+          3738.39
+        ],
+        [
+          "agent_delta",
+          3738.61
+        ],
+        [
+          "agent_delta",
+          3738.92
+        ],
+        [
+          "agent_delta",
+          3739.48
+        ],
+        [
+          "agent_delta",
+          3739.77
+        ],
+        [
+          "agent_delta",
+          3739.98
+        ],
+        [
+          "agent_delta",
+          3740.16
+        ],
+        [
+          "agent_result",
+          3740.31
+        ],
+        [
+          "synthesis_delta",
+          3740.47
+        ],
+        [
+          "answer_delta",
+          3740.64
+        ],
+        [
+          "answer",
+          3740.81
+        ],
+        [
+          "trace",
+          3742.15
+        ],
+        [
+          "done",
+          3743.82
+        ]
+      ],
+      "answer": "我无法直接提供年假总额、已使用和剩余的具体天数，因为这需要访问员工的详细信息。请登录系统后，使用“年假余额”功能查询您的年假余额。如果您是HR或ADMIN，可以使用“hr_get_leave_balance”功能查询他人年假余额。",
+      "tools": [],
+      "citations": []
+    },
+    {
+      "case": "payroll_policy_hr",
+      "role": "hr",
+      "model": "demo-rule-agent",
+      "trial": 1,
+      "firstMs": 58.8,
+      "answerMs": 59.03,
+      "doneMs": 60.9,
+      "firstEvent": "synthesis_delta",
+      "trace": "2b89beae-a66b-4925-9977-c53003156609",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          8.93
+        ],
+        [
+          "route",
+          9.07
+        ],
+        [
+          "supervisor_plan",
+          9.19
+        ],
+        [
+          "agent_start",
+          56.72
+        ],
+        [
+          "status",
+          58.01
+        ],
+        [
+          "tool_start",
+          58.12
+        ],
+        [
+          "tool_result",
+          58.21
+        ],
+        [
+          "status",
+          58.31
+        ],
+        [
+          "agent_delta",
+          58.43
+        ],
+        [
+          "agent_result",
+          58.66
+        ],
+        [
+          "synthesis_delta",
+          58.8
+        ],
+        [
+          "answer_delta",
+          58.91
+        ],
+        [
+          "answer",
+          59.03
+        ],
+        [
+          "trace",
+          59.83
+        ],
+        [
+          "done",
+          60.9
+        ]
+      ],
+      "answer": "薪酬调整材料管理规范：薪酬调整、绩效等级和特殊激励材料仅限 HR 与授权管理人员查看，普通员工不得查询他人薪酬或绩效明细。 [KB-HR-COMP-001-1-1]",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": [
+        "[KB-HR-COMP-001-1-1]"
+      ]
+    },
+    {
+      "case": "payroll_policy_hr",
+      "role": "hr",
+      "model": "qwen3:1.7b",
+      "trial": 1,
+      "firstMs": 4679.1,
+      "answerMs": 4679.36,
+      "doneMs": 4681.57,
+      "firstEvent": "synthesis_delta",
+      "trace": "43314903-85bd-47ce-a1be-2171ca4dab00",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          8.05
+        ],
+        [
+          "route",
+          8.13
+        ],
+        [
+          "supervisor_plan",
+          8.2
+        ],
+        [
+          "agent_start",
+          4671.38
+        ],
+        [
+          "status",
+          4673.33
+        ],
+        [
+          "tool_start",
+          4673.48
+        ],
+        [
+          "tool_result",
+          4673.56
+        ],
+        [
+          "status",
+          4673.67
+        ],
+        [
+          "agent_delta",
+          4673.86
+        ],
+        [
+          "agent_delta",
+          4673.97
+        ],
+        [
+          "agent_delta",
+          4674.11
+        ],
+        [
+          "agent_delta",
+          4674.23
+        ],
+        [
+          "agent_delta",
+          4674.32
+        ],
+        [
+          "agent_delta",
+          4674.42
+        ],
+        [
+          "agent_delta",
+          4674.53
+        ],
+        [
+          "agent_delta",
+          4674.64
+        ],
+        [
+          "agent_delta",
+          4674.78
+        ],
+        [
+          "agent_delta",
+          4674.89
+        ],
+        [
+          "agent_delta",
+          4675.01
+        ],
+        [
+          "agent_delta",
+          4675.11
+        ],
+        [
+          "agent_delta",
+          4675.24
+        ],
+        [
+          "agent_delta",
+          4675.35
+        ],
+        [
+          "agent_delta",
+          4675.45
+        ],
+        [
+          "agent_delta",
+          4675.63
+        ],
+        [
+          "agent_delta",
+          4675.74
+        ],
+        [
+          "agent_delta",
+          4675.85
+        ],
+        [
+          "agent_delta",
+          4675.95
+        ],
+        [
+          "agent_delta",
+          4676.06
+        ],
+        [
+          "agent_delta",
+          4676.19
+        ],
+        [
+          "agent_delta",
+          4676.32
+        ],
+        [
+          "agent_delta",
+          4676.45
+        ],
+        [
+          "agent_delta",
+          4676.82
+        ],
+        [
+          "agent_delta",
+          4677.0
+        ],
+        [
+          "agent_delta",
+          4677.19
+        ],
+        [
+          "agent_delta",
+          4677.37
+        ],
+        [
+          "agent_delta",
+          4677.54
+        ],
+        [
+          "agent_delta",
+          4677.78
+        ],
+        [
+          "agent_delta",
+          4677.9
+        ],
+        [
+          "agent_delta",
+          4678.03
+        ],
+        [
+          "agent_delta",
+          4678.13
+        ],
+        [
+          "agent_delta",
+          4678.26
+        ],
+        [
+          "agent_delta",
+          4678.37
+        ],
+        [
+          "agent_delta",
+          4678.52
+        ],
+        [
+          "agent_delta",
+          4678.63
+        ],
+        [
+          "agent_delta",
+          4678.75
+        ],
+        [
+          "agent_delta",
+          4678.86
+        ],
+        [
+          "agent_result",
+          4678.99
+        ],
+        [
+          "synthesis_delta",
+          4679.1
+        ],
+        [
+          "answer_delta",
+          4679.24
+        ],
+        [
+          "answer",
+          4679.36
+        ],
+        [
+          "trace",
+          4680.22
+        ],
+        [
+          "done",
+          4681.57
+        ]
+      ],
+      "answer": "根据《薪酬调整材料管理规范》的规定，薪酬调整、绩效等级和特殊激励材料仅限 HR 与授权管理人员查看，普通员工不得查询他人薪酬或绩效明细。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": [
+        "[KB-HR-COMP-001-1-1]"
+      ]
+    },
+    {
+      "case": "payroll_policy_employee",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 1,
+      "firstMs": 75.31,
+      "answerMs": 76.17,
+      "doneMs": 78.53,
+      "firstEvent": "synthesis_delta",
+      "trace": "0683711a-d000-4770-a83a-b017ccf8703f",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.35
+        ],
+        [
+          "route",
+          10.45
+        ],
+        [
+          "supervisor_plan",
+          10.52
+        ],
+        [
+          "agent_start",
+          72.46
+        ],
+        [
+          "status",
+          74.47
+        ],
+        [
+          "tool_start",
+          74.59
+        ],
+        [
+          "tool_result",
+          74.72
+        ],
+        [
+          "status",
+          74.84
+        ],
+        [
+          "agent_delta",
+          75.0
+        ],
+        [
+          "agent_result",
+          75.16
+        ],
+        [
+          "synthesis_delta",
+          75.31
+        ],
+        [
+          "answer_delta",
+          75.43
+        ],
+        [
+          "answer",
+          76.17
+        ],
+        [
+          "trace",
+          77.24
+        ],
+        [
+          "done",
+          78.53
+        ]
+      ],
+      "answer": "没有检索到匹配的制度内容。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": []
+    },
+    {
+      "case": "payroll_policy_employee",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 1,
+      "firstMs": 3528.3,
+      "answerMs": 3528.7,
+      "doneMs": 3531.09,
+      "firstEvent": "synthesis_delta",
+      "trace": "53fd7fad-b64a-4411-8181-f6b8a5d321fe",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          9.4
+        ],
+        [
+          "route",
+          9.5
+        ],
+        [
+          "supervisor_plan",
+          9.58
+        ],
+        [
+          "agent_start",
+          3520.89
+        ],
+        [
+          "status",
+          3522.41
+        ],
+        [
+          "tool_start",
+          3522.53
+        ],
+        [
+          "tool_result",
+          3522.63
+        ],
+        [
+          "status",
+          3522.72
+        ],
+        [
+          "agent_delta",
+          3522.82
+        ],
+        [
+          "agent_delta",
+          3522.92
+        ],
+        [
+          "agent_delta",
+          3523.03
+        ],
+        [
+          "agent_delta",
+          3523.13
+        ],
+        [
+          "agent_delta",
+          3523.22
+        ],
+        [
+          "agent_delta",
+          3523.53
+        ],
+        [
+          "agent_delta",
+          3523.62
+        ],
+        [
+          "agent_delta",
+          3523.72
+        ],
+        [
+          "agent_delta",
+          3523.82
+        ],
+        [
+          "agent_delta",
+          3523.91
+        ],
+        [
+          "agent_delta",
+          3524.05
+        ],
+        [
+          "agent_delta",
+          3524.16
+        ],
+        [
+          "agent_delta",
+          3524.27
+        ],
+        [
+          "agent_delta",
+          3524.41
+        ],
+        [
+          "agent_delta",
+          3524.54
+        ],
+        [
+          "agent_delta",
+          3524.66
+        ],
+        [
+          "agent_delta",
+          3524.8
+        ],
+        [
+          "agent_delta",
+          3524.92
+        ],
+        [
+          "agent_delta",
+          3525.47
+        ],
+        [
+          "agent_delta",
+          3525.61
+        ],
+        [
+          "agent_delta",
+          3525.72
+        ],
+        [
+          "agent_delta",
+          3525.93
+        ],
+        [
+          "agent_delta",
+          3526.3
+        ],
+        [
+          "agent_delta",
+          3526.66
+        ],
+        [
+          "agent_delta",
+          3526.93
+        ],
+        [
+          "agent_delta",
+          3527.1
+        ],
+        [
+          "agent_delta",
+          3527.27
+        ],
+        [
+          "agent_delta",
+          3527.46
+        ],
+        [
+          "agent_delta",
+          3527.62
+        ],
+        [
+          "agent_delta",
+          3527.78
+        ],
+        [
+          "agent_delta",
+          3527.95
+        ],
+        [
+          "agent_delta",
+          3528.06
+        ],
+        [
+          "agent_result",
+          3528.18
+        ],
+        [
+          "synthesis_delta",
+          3528.3
+        ],
+        [
+          "answer_delta",
+          3528.44
+        ],
+        [
+          "answer",
+          3528.7
+        ],
+        [
+          "trace",
+          3529.73
+        ],
+        [
+          "done",
+          3531.09
+        ]
+      ],
+      "answer": "当前没有找到与“薪酬调整材料管理规范”相关的公司制度信息。请提供更具体的查询内容或确认是否需要其他相关规范的查询。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": []
+    }
+  ]
+}
