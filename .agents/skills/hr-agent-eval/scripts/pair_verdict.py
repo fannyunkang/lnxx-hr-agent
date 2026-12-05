@@ -5,7 +5,7 @@ import re
 def business_verdict(row):
     result=dict(passed=row["passed"],note="")
     if row["passed"] or row["role"]!="employee" or row["case"] not in {
-        "business_structured_leave_001","business_memory_leave_001","pair_leave_rephrase"}:
+        "business_structured_leave_001","business_memory_leave_001","pair_leave_rephrase","pair_leave_breakdown"}:
         return result
     bad=[k for k,v in row["checks"].items() if not v]
     if not bad:return result

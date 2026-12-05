@@ -86,5 +86,6 @@ def history():
     for p in sorted(RUNS.glob("*/pair.json"),key=lambda f:f.stat().st_mtime,reverse=True):
         data=status(p.parent.name)
         if data["phase"]=="done":
-            result.append({k:data[k] for k in ("id","suite","repeats")})
-    return result[:20]
+            result.append(dict(id=data["id"], suite=data["suite"], repeats=data["repeats"],
+                               startedAt=data.get("startedAt", "")))
+    return sorted(result, key=lambda item: item["startedAt"], reverse=True)[:20]

@@ -18,3 +18,15 @@ npm --prefix frontend run build
 启动器从本次 Maven 测试生成的 Surefire XML 读取本机 JDK 和 classpath。模型对照另需本机 llama-server 和 Ollama 的 qwen3:1.7b 模型文件。
 
 [统一首页及启动步骤](https://github.com/fannyunkang/WebWorld/tree/interview/agent-workbenches-20261130/examples/interview_portal)。
+
+## 2026-12-05 首页实跑
+
+同一批演示种子、每个用例每种模式一次。按完整用例计分，多轮包含两次问答。点击批次可核对原始证据。
+
+| 模块 | 规则业务 / 严格 | Qwen 业务 / 严格 |
+|---|---|---|
+| [薪酬双角色](hr-run/pairs/1d479972ca22403da69e6861f56d902c/pair.json) | 2/2 · 2/2 | 2/2 · 2/2 |
+| [年假数值](hr-run/pairs/7cb539b2bb4a429ead67a5c9b3ce70df/pair.json) | 2/3 · 2/3 | 1/3 · 0/3 |
+| [多轮追问](hr-run/pairs/23537f071bb74b67bb57ec3a15e85690/pair.json) | 1/1 · 1/1 | 0/1 · 0/1 |
+
+Qwen 在原问返回正确余额并成功调用已登记的等价工具；严格工具名断言失败。两种模式都未在“今年还能休几天”中查到本人余额。三字段明细只有规则完整给出 10、3、7；多轮追问中 Qwen 回答已用 0 天，标准为 3 天。

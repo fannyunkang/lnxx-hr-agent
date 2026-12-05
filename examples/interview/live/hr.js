@@ -1,4 +1,4 @@
-const suites={leave:'假期 · 原问与改写',payroll:'薪酬 · 角色权限',memory:'假期 · 两轮追问'};
+const suites={leave:'年假 · 数值与改写',payroll:'薪酬 · 角色权限',memory:'假期 · 两轮追问'};
 const models=['demo-rule-agent','qwen3:1.7b'];
 let timer;
 function busy(v){for(const id of ['run','suite','repeats','history'])$(id).disabled=v}
@@ -18,17 +18,28 @@ function render(d){
       const r=rows.find(x=>x.model===m),c=node('article',null,'card');
       c.append(node('h3',m),node('span',r?'业务'+(r.business?.passed==null?'待核实':r.business.passed?'通过':'未通过'):'待运行','tag'));pair.append(c);
       if(!r)continue;
+      if (r.failures.length) {
+        const fieldFailures = r.turns.flatMap((t,i)=>(t.fields||[]).filter(f=>!f.passed)
+          .map(f=>'第 '+(i+1)+' 轮'+f.field+'应为 '+f.expected+' 天，实际'+(f.observed.length?'为 '+f.observed.join('、')+' 天':'未识别到该字段的天数')));
+        c.append(node('p','失败原因　'+(fieldFailures[0]||r.failures[0]),'error'));
+      }
       c.append(node('p','严格断言　'+(r.passed?'全部通过':'未全部通过'),'muted'));
       if(r.business?.note)c.append(node('p',r.business.note));
       for(const [i,t] of r.turns.entries()){
+        c.append(node('h4','第 '+(i+1)+' 轮 · '+t.question));
         c.append(node('p',t.answer||t.error||'未收到回答'),node('small',(t.intent||'无意图')+' · '+(t.tools.join('、')||'无工具调用')+' · '+t.ms+' ms'));
+        if(t.fields?.length){
+          for(const f of t.fields)c.append(node('p',(f.passed?'✓ ':'× ')+f.field+'　预期 '+f.expected+' 天，实际 '+(f.observed.length?f.observed.join('、')+' 天':'未识别'),f.passed?'good':'error'));
+        }
+        if(t.traceNodes)c.append(details('Trace 节点（'+t.traceNodes.length+'）',
+          t.traceNodes.length?t.traceNodes.map(n=>n.name+' · '+n.status+' · '+n.durationMs+' ms'+(n.errorCode?' · '+n.errorCode:'')):['该轮未取得节点明细，请核对下方 SSE 与 Trace ID。']));
         c.append(details('第 '+(i+1)+' 轮预期与 Trace',[
           ...Object.entries(r.expected[i]).map(([k,v])=>k+'　'+JSON.stringify(v)),
           '实际引用　'+(t.citations.join('、')||'无'),...(t.toolEvents||[]).map(e=>'工具事件　'+JSON.stringify(e)),
           'Trace　'+(t.trace||'未返回'),'请求　'+t.request,
           '会话　'+t.conversation,'SSE　'+t.events.join(' → ')]));
       }
-      if(r.failures.length)c.append(node('p','首个失败断言　'+r.failures[0],'error'));
+      if(r.failures.length)c.append(details('失败断言与实际值',r.failures));
       c.append(details('全部断言',Object.entries(r.checks).map(([k,v])=>(v?'✓ ':'× ')+k)));
     }
     $('results').append(block);
@@ -36,7 +47,7 @@ function render(d){
 }
 async function archives(id){
   const list=await api('/api/hr/history');$('history').replaceChildren(new Option('选择实测记录',''));
-  for(const d of list)$('history').add(new Option(suites[d.suite]+' · '+d.repeats+' 次 · '+d.id.slice(0,8),d.id));
+  for(const d of list)$('history').add(new Option(suites[d.suite]+' · '+(d.startedAt?new Date(d.startedAt).toLocaleDateString()+' · ':'')+d.repeats+' 次 · '+d.id.slice(0,8),d.id));
   if(id)$('history').value=id;
   return list;
 }
@@ -52,4 +63,18 @@ async function openRun(id){
 }
 $('run').onclick=async()=>{busy(true);try{const d=await api('/api/hr/pairs',{suite:$('suite').value,repeats:Number($('repeats').value)});sessionStorage.setItem('hr-pair',d.id);await openRun(d.id)}catch(e){$('error').textContent=e.message;busy(false)}};
 $('history').onchange=()=>{if($('history').value){sessionStorage.setItem('hr-pair',$('history').value);openRun($('history').value)}};
-(async()=>{try{busy(true);const list=await archives();const id=new URLSearchParams(location.search).get('run')||sessionStorage.getItem('hr-pair')||list.find(d=>d.suite==='leave')?.id;if(id)await openRun(id);else busy(false)}catch(e){$('error').textContent=e.message;busy(false)}})();
+(async()=>{
+  busy(true);
+  try {
+    const list=await archives();
+    const params=new URLSearchParams(location.search);
+    const suite=params.get('suite');
+    const knownSuite=Object.hasOwn(suites,suite);
+    if(knownSuite)$('suite').value=suite;
+    const id=params.get('run') || (knownSuite
+      ? list.find(d=>d.suite===suite)?.id
+      : sessionStorage.getItem('hr-pair') || list[0]?.id);
+    if(id)await openRun(id);
+    else busy(false);
+  } catch(e){$('error').textContent=e.message;busy(false)}
+})();
