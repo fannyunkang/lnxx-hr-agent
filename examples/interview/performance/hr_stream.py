@@ -56,6 +56,8 @@ def probe(client, case, model, round_id):
                     if not isinstance(d, dict):
                         continue
                     row["events"].append([name, ms])
+                    if name == "trace":
+                        row["traceNodes"] = d.get("nodes", [])
                     if name in ("synthesis_delta", "answer_delta", "answer"):
                         text = d.get("answer" if name == "answer" else "text")
                         if isinstance(text, str) and text.strip() and row["firstMs"] is None:
@@ -112,7 +114,10 @@ if __name__ == "__main__":
     )
     try:
         for model in MODELS:
-            report["warmup"].append(probe(client, cases[0], model, 0))
+            warmup = probe(client, cases[0], model, 0)
+            report["warmup"].append(warmup)
+            if warmup["answerMs"] is None or warmup["doneMs"] is None:
+                raise RuntimeError(f"{model} warm-up produced no complete answer: {warmup['failures']}")
         for n in range(1, args.rounds + 1):
             for case in cases:
                 for model in MODELS if n % 2 else MODELS[::-1]:

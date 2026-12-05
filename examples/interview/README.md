@@ -34,3 +34,5 @@ Qwen 在原问返回正确余额并成功调用已登记的等价工具；严格
 ## 第四期性能与回归
 
 性能探针复用同题用例、角色登录和年假字段断言。通过流式 HTTP 测量有效正文、完整回答和结束事件，正式三轮与预热分开。[原始流式证据](performance/baseline.json) · [复跑脚本](performance/hr_stream.py)
+
+年假明细修复沿用原用例、登录身份和模型。三轮对照均保留逐次回答、SSE 时刻、Trace ID 和后端节点，预热单列。Qwen 年假明细由 0/3 变为 3/3，完整回答 P50 由 3.72 秒变为 8.33 秒。[修复前](performance/repairs/before.json) · [修复后](performance/repairs/after.json)

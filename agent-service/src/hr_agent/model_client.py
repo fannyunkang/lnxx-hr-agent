@@ -240,11 +240,23 @@ class OpenAICompatibleModelClient:
                 "MODEL_NOT_CONFIGURED",
                 f"模型 {model or self._settings.model_name} 尚未配置 base_url/api_key/model",
             )
+        # For measured balances the first turn needs an authoritative receipt.
+        # Keep argument selection and authorization in the existing tool loop.
+        names = {tool["function"]["name"] for tool in tools}
+        latest = messages[-1] if messages else {}
+        question = str(latest.get("content", "")).casefold()
+        balance_read = (
+            latest.get("role") == "user"
+            and bool(names)
+            and names <= {"leave_balance", "hr_get_leave_balance"}
+            and any(word in question for word in ("总额", "已使用", "已用", "剩余", "余额", "balance", "remaining"))
+            and not any(word in question for word in ("制度", "规定", "政策", "怎么算", "如何计算", "policy"))
+        )
         payload = {
             "model": endpoint.model,
             "messages": messages,
             "tools": tools,
-            "tool_choice": "auto",
+            "tool_choice": "required" if balance_read else "auto",
             "stream": True,
         }
         emitted = False
