@@ -18,6 +18,22 @@ class IntentClassification:
 
 EMPLOYEE_ID_PATTERN = re.compile(r"\bE\d{4,}\b", re.IGNORECASE)
 
+# Consume only vocabulary that can describe a current, self-scoped balance.
+# An unknown subject, time period or instruction leaves text behind.
+SELF_LEAVE_WORDS = re.compile(
+    r"请问|请|分别|告诉我|帮我|查询|查一下|看看|列出|本人|我的|我|今年|当前|年假|"
+    r"总额度|总额|已使用|已用|剩余|余额|明细|还有|各自|各|为|是|"
+    r"多少|几天|天数|天|有|的|和|与|及|、|[，,。？?\s]"
+)
+
+
+def is_self_leave_read(message: str) -> bool:
+    return (
+        "年假" in message
+        and any(field in message for field in ("总额", "已使用", "已用", "剩余", "余额", "明细", "还有"))
+        and not SELF_LEAVE_WORDS.sub("", message)
+    )
+
 
 def preclassify_intent(message: str) -> IntentClassification:
     normalized = message.lower()

@@ -65,8 +65,12 @@ def probe(client, case, model, round_id):
                     if name == "answer" and d.get("answer"):
                         final = d
                         row.update(answerMs=ms, trace=d.get("traceId"))
-                    if name == "tool_result" and d.get("status") == "SUCCESS":
-                        tool_ok.add(d.get("name"))
+                    if name == "tool_result":
+                        row.setdefault("receipts", []).append({
+                            key: d.get(key) for key in ("callId", "name", "agent", "status", "durationMs")
+                        })
+                        if d.get("status") == "SUCCESS":
+                            tool_ok.add(d.get("name"))
                     if name == "error":
                         row["failures"].append("SSE error: " + str(d.get("errorCode", "unknown")))
                     if name == "done":

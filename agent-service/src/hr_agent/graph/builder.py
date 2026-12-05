@@ -11,7 +11,7 @@ from hr_agent.api.schemas import AgentRunRequest, AgentRunResponse, UserContext
 from hr_agent.config import Settings
 from hr_agent.conversation import ConversationStore
 from hr_agent.graph.multi_agent import ChildAgentSpec, load_child_agent_plugins, plan_child_agents
-from hr_agent.graph.router import preclassify_intent
+from hr_agent.graph.router import is_self_leave_read, preclassify_intent
 from hr_agent.model_client import (
     ModelClient,
     ModelClientError,
@@ -291,40 +291,53 @@ class HrAgentGraph:
         citations: list[str] = []
         seen_calls: set[str] = set()
 
+        plan_balance = (
+            selected_model.startswith("qwen")
+            and agent.intent == "LEAVE_BALANCE"
+            and "leave_balance" in agent.tool_names
+            and not history
+            and is_self_leave_read(request.message)
+        )
+
         for turn in range(1, self._settings.model_max_turns + 1):
-            events.append(
-                await self._emit(
-                    request.request_id,
-                    "status",
-                    {
-                        "stage": "CHILD_AGENT_MODEL_THINKING",
-                        "agent": agent.name,
-                        "turn": turn,
-                    },
+            if turn == 1 and plan_balance:
+                plan = trace.span("plan_self_leave", agent=agent.name, tool="leave_balance")
+                completed = ModelCompleted("", [ToolCall(f"call_{uuid4().hex}", "leave_balance", "{}")])
+                plan.finish()
+            else:
+                events.append(
+                    await self._emit(
+                        request.request_id,
+                        "status",
+                        {
+                            "stage": "CHILD_AGENT_MODEL_THINKING",
+                            "agent": agent.name,
+                            "turn": turn,
+                        },
+                    )
                 )
-            )
-            completed: ModelCompleted | None = None
-            model_span = trace.span("model", agent=agent.name, turn=turn, available_tools=list(agent.tool_names))
-            try:
-                async for model_event in self._model_client.stream_turn(
-                    messages, self._tools.api_definitions_for(agent.tool_names), selected_model
-                ):
-                    if isinstance(model_event, ModelDelta) and model_event.text:
-                        events.append(
-                            await self._emit(
-                                request.request_id,
-                                "agent_delta",
-                                {"agent": agent.name, "text": model_event.text},
+                completed: ModelCompleted | None = None
+                model_span = trace.span("model", agent=agent.name, turn=turn, available_tools=list(agent.tool_names))
+                try:
+                    async for model_event in self._model_client.stream_turn(
+                        messages, self._tools.api_definitions_for(agent.tool_names), selected_model
+                    ):
+                        if isinstance(model_event, ModelDelta) and model_event.text:
+                            events.append(
+                                await self._emit(
+                                    request.request_id,
+                                    "agent_delta",
+                                    {"agent": agent.name, "text": model_event.text},
+                                )
                             )
-                        )
-                    elif isinstance(model_event, ModelCompleted):
-                        completed = model_event
-            except ModelClientError as exc:
-                model_span.finish("FAILED", exc.code)
-                delegate_span.finish("FAILED", exc.code)
-                raise AgentRunError(exc.code, str(exc), trace_id, exc.retryable) from exc
-            model_span.finish(tool_call_count=len(completed.tool_calls) if completed else 0)
-            MODEL_LATENCY.observe(model_span.node.duration_ms / 1000)
+                        elif isinstance(model_event, ModelCompleted):
+                            completed = model_event
+                except ModelClientError as exc:
+                    model_span.finish("FAILED", exc.code)
+                    delegate_span.finish("FAILED", exc.code)
+                    raise AgentRunError(exc.code, str(exc), trace_id, exc.retryable) from exc
+                model_span.finish(tool_call_count=len(completed.tool_calls) if completed else 0)
+                MODEL_LATENCY.observe(model_span.node.duration_ms / 1000)
 
             if completed is None:
                 delegate_span.finish("FAILED", "MODEL_PROTOCOL_ERROR")

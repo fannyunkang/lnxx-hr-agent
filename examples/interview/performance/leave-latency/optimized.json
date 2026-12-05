@@ -1,0 +1,6503 @@
+{
+  "started": "2026-12-05T14:32:35.584484+00:00",
+  "rounds": 3,
+  "warmup": [
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 0,
+      "firstMs": 363.44,
+      "answerMs": 365.11,
+      "doneMs": 390.36,
+      "firstEvent": "synthesis_delta",
+      "trace": "0c2551dd-d4ef-4041-bc89-7af54f064dbd",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          166.26
+        ],
+        [
+          "route",
+          167.46
+        ],
+        [
+          "supervisor_plan",
+          168.31
+        ],
+        [
+          "agent_start",
+          357.15
+        ],
+        [
+          "status",
+          359.79
+        ],
+        [
+          "tool_start",
+          360.23
+        ],
+        [
+          "tool_result",
+          360.68
+        ],
+        [
+          "status",
+          361.56
+        ],
+        [
+          "agent_delta",
+          362.21
+        ],
+        [
+          "agent_result",
+          362.83
+        ],
+        [
+          "synthesis_delta",
+          363.44
+        ],
+        [
+          "answer_delta",
+          364.2
+        ],
+        [
+          "answer",
+          365.11
+        ],
+        [
+          "trace",
+          377.82
+        ],
+        [
+          "done",
+          390.36
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_hr_get_leave_balance",
+          "name": "hr_get_leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 207
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:35.824052+00:00",
+          "ended_at": "2026-12-05T14:32:35.824052+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_3959eb28958e468cafc80f64c1703294",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:35.824052+00:00",
+          "ended_at": "2026-12-05T14:32:35.826043+00:00",
+          "duration_ms": 1,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:35.826043+00:00",
+          "ended_at": "2026-12-05T14:32:35.826043+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:32:35.826043+00:00",
+          "ended_at": "2026-12-05T14:32:36.033543+00:00",
+          "duration_ms": 207,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:35.826043+00:00",
+          "ended_at": "2026-12-05T14:32:35.826043+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 1,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:36.033543+00:00",
+          "ended_at": "2026-12-05T14:32:36.033543+00:00",
+          "duration_ms": 207,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "hr_get_leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:36.033543+00:00",
+          "ended_at": "2026-12-05T14:32:36.033543+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:36.033543+00:00",
+          "ended_at": "2026-12-05T14:32:36.033543+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+      "tools": [
+        "hr_get_leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 0,
+      "firstMs": 5740.57,
+      "answerMs": 5742.46,
+      "doneMs": 5751.14,
+      "firstEvent": "synthesis_delta",
+      "trace": "0ef87374-1223-4c2a-8234-2556ee1269f1",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          9.64
+        ],
+        [
+          "route",
+          9.94
+        ],
+        [
+          "supervisor_plan",
+          10.43
+        ],
+        [
+          "agent_start",
+          5723.66
+        ],
+        [
+          "tool_start",
+          5725.09
+        ],
+        [
+          "tool_result",
+          5725.82
+        ],
+        [
+          "status",
+          5726.55
+        ],
+        [
+          "agent_delta",
+          5727.36
+        ],
+        [
+          "agent_delta",
+          5728.25
+        ],
+        [
+          "agent_delta",
+          5730.81
+        ],
+        [
+          "agent_delta",
+          5733.18
+        ],
+        [
+          "agent_delta",
+          5734.35
+        ],
+        [
+          "agent_delta",
+          5735.21
+        ],
+        [
+          "agent_delta",
+          5735.84
+        ],
+        [
+          "agent_delta",
+          5737.41
+        ],
+        [
+          "agent_delta",
+          5738.34
+        ],
+        [
+          "agent_delta",
+          5739.23
+        ],
+        [
+          "agent_result",
+          5740.16
+        ],
+        [
+          "synthesis_delta",
+          5740.57
+        ],
+        [
+          "answer_delta",
+          5741.34
+        ],
+        [
+          "answer",
+          5742.46
+        ],
+        [
+          "trace",
+          5746.37
+        ],
+        [
+          "done",
+          5751.14
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_08d1f606f3234db3b178ff19b3fede19",
+          "name": "leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 38
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:36.088973+00:00",
+          "ended_at": "2026-12-05T14:32:36.088973+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_74fabfc32fb1483f8a6960b066480f88",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:36.088973+00:00",
+          "ended_at": "2026-12-05T14:32:36.088973+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:36.088973+00:00",
+          "ended_at": "2026-12-05T14:32:36.088973+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:32:36.088973+00:00",
+          "ended_at": "2026-12-05T14:32:41.802640+00:00",
+          "duration_ms": 5713,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "plan_self_leave",
+          "started_at": "2026-12-05T14:32:36.088973+00:00",
+          "ended_at": "2026-12-05T14:32:36.088973+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:36.127623+00:00",
+          "ended_at": "2026-12-05T14:32:36.127623+00:00",
+          "duration_ms": 38,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:36.127623+00:00",
+          "ended_at": "2026-12-05T14:32:41.802640+00:00",
+          "duration_ms": 5674,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:41.803643+00:00",
+          "ended_at": "2026-12-05T14:32:41.803643+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "您目前的年假余额为7天。",
+      "tools": [
+        "leave_balance"
+      ],
+      "citations": []
+    }
+  ],
+  "samples": [
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 1,
+      "firstMs": 74.99,
+      "answerMs": 76.05,
+      "doneMs": 82.8,
+      "firstEvent": "synthesis_delta",
+      "trace": "666f1390-d4fc-4be0-9c68-cb1cc5465302",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          15.82
+        ],
+        [
+          "route",
+          16.95
+        ],
+        [
+          "supervisor_plan",
+          18.47
+        ],
+        [
+          "agent_start",
+          69.62
+        ],
+        [
+          "status",
+          71.26
+        ],
+        [
+          "tool_start",
+          72.07
+        ],
+        [
+          "tool_result",
+          72.68
+        ],
+        [
+          "status",
+          73.46
+        ],
+        [
+          "agent_delta",
+          73.94
+        ],
+        [
+          "agent_result",
+          74.53
+        ],
+        [
+          "synthesis_delta",
+          74.99
+        ],
+        [
+          "answer_delta",
+          75.37
+        ],
+        [
+          "answer",
+          76.05
+        ],
+        [
+          "trace",
+          78.37
+        ],
+        [
+          "done",
+          82.8
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_hr_get_leave_balance",
+          "name": "hr_get_leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 54
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:41.850683+00:00",
+          "ended_at": "2026-12-05T14:32:41.850683+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_91579fef4f10473d9abcb7103dad9890",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:41.850683+00:00",
+          "ended_at": "2026-12-05T14:32:41.850683+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:41.850683+00:00",
+          "ended_at": "2026-12-05T14:32:41.850683+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:32:41.851683+00:00",
+          "ended_at": "2026-12-05T14:32:41.906478+00:00",
+          "duration_ms": 55,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:41.851683+00:00",
+          "ended_at": "2026-12-05T14:32:41.851683+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 1,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:41.906478+00:00",
+          "ended_at": "2026-12-05T14:32:41.906478+00:00",
+          "duration_ms": 54,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "hr_get_leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:41.906478+00:00",
+          "ended_at": "2026-12-05T14:32:41.906478+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:41.906478+00:00",
+          "ended_at": "2026-12-05T14:32:41.906478+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+      "tools": [
+        "hr_get_leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 1,
+      "firstMs": 773.32,
+      "answerMs": 774.49,
+      "doneMs": 782.66,
+      "firstEvent": "synthesis_delta",
+      "trace": "52da356d-4803-4641-b9f2-c5e29735e9e2",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          14.19
+        ],
+        [
+          "route",
+          14.34
+        ],
+        [
+          "supervisor_plan",
+          14.52
+        ],
+        [
+          "agent_start",
+          763.72
+        ],
+        [
+          "tool_start",
+          765.63
+        ],
+        [
+          "tool_result",
+          766.09
+        ],
+        [
+          "status",
+          766.75
+        ],
+        [
+          "agent_delta",
+          767.1
+        ],
+        [
+          "agent_delta",
+          768.02
+        ],
+        [
+          "agent_delta",
+          768.49
+        ],
+        [
+          "agent_delta",
+          768.98
+        ],
+        [
+          "agent_delta",
+          769.41
+        ],
+        [
+          "agent_delta",
+          769.89
+        ],
+        [
+          "agent_delta",
+          770.35
+        ],
+        [
+          "agent_delta",
+          770.9
+        ],
+        [
+          "agent_delta",
+          771.43
+        ],
+        [
+          "agent_delta",
+          772.04
+        ],
+        [
+          "agent_result",
+          772.68
+        ],
+        [
+          "synthesis_delta",
+          773.32
+        ],
+        [
+          "answer_delta",
+          774.01
+        ],
+        [
+          "answer",
+          774.49
+        ],
+        [
+          "trace",
+          777.26
+        ],
+        [
+          "done",
+          782.66
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_3694a531515a43588606b714581e7cf6",
+          "name": "leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 57
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:41.936398+00:00",
+          "ended_at": "2026-12-05T14:32:41.936398+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_de0fa754a5184809b8a17b7dbd98f0b4",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:41.936398+00:00",
+          "ended_at": "2026-12-05T14:32:41.936398+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:41.936398+00:00",
+          "ended_at": "2026-12-05T14:32:41.936398+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:32:41.937400+00:00",
+          "ended_at": "2026-12-05T14:32:42.686991+00:00",
+          "duration_ms": 749,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "plan_self_leave",
+          "started_at": "2026-12-05T14:32:41.937400+00:00",
+          "ended_at": "2026-12-05T14:32:41.937400+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:41.993981+00:00",
+          "ended_at": "2026-12-05T14:32:41.993981+00:00",
+          "duration_ms": 57,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:41.993981+00:00",
+          "ended_at": "2026-12-05T14:32:42.686991+00:00",
+          "duration_ms": 691,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:42.687999+00:00",
+          "ended_at": "2026-12-05T14:32:42.687999+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "您目前的年假余额为7天。",
+      "tools": [
+        "leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "pair_leave_breakdown",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 1,
+      "firstMs": 69.92,
+      "answerMs": 71.39,
+      "doneMs": 78.83,
+      "firstEvent": "synthesis_delta",
+      "trace": "23238fa5-9319-4e0d-bfbd-e4444cbecaf0",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          14.19
+        ],
+        [
+          "route",
+          14.35
+        ],
+        [
+          "supervisor_plan",
+          14.92
+        ],
+        [
+          "agent_start",
+          62.27
+        ],
+        [
+          "status",
+          63.75
+        ],
+        [
+          "tool_start",
+          64.41
+        ],
+        [
+          "tool_result",
+          65.81
+        ],
+        [
+          "status",
+          67.03
+        ],
+        [
+          "agent_delta",
+          67.99
+        ],
+        [
+          "agent_result",
+          69.23
+        ],
+        [
+          "synthesis_delta",
+          69.92
+        ],
+        [
+          "answer_delta",
+          70.78
+        ],
+        [
+          "answer",
+          71.39
+        ],
+        [
+          "trace",
+          74.47
+        ],
+        [
+          "done",
+          78.83
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_hr_get_leave_balance",
+          "name": "hr_get_leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 47
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:42.724066+00:00",
+          "ended_at": "2026-12-05T14:32:42.724066+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_a5a8326edc9440eab8b00f3ba3b29077",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:42.724066+00:00",
+          "ended_at": "2026-12-05T14:32:42.724066+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:42.724066+00:00",
+          "ended_at": "2026-12-05T14:32:42.724066+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:32:42.725072+00:00",
+          "ended_at": "2026-12-05T14:32:42.773669+00:00",
+          "duration_ms": 48,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:42.725072+00:00",
+          "ended_at": "2026-12-05T14:32:42.725072+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 1,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:42.773161+00:00",
+          "ended_at": "2026-12-05T14:32:42.773161+00:00",
+          "duration_ms": 47,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "hr_get_leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:42.773669+00:00",
+          "ended_at": "2026-12-05T14:32:42.773669+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:42.773669+00:00",
+          "ended_at": "2026-12-05T14:32:42.773669+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+      "tools": [
+        "hr_get_leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "pair_leave_breakdown",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 1,
+      "firstMs": 2475.7,
+      "answerMs": 2476.68,
+      "doneMs": 2483.39,
+      "firstEvent": "synthesis_delta",
+      "trace": "0c25b921-040e-4d1c-96a9-35144f822d27",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          13.44
+        ],
+        [
+          "route",
+          13.55
+        ],
+        [
+          "supervisor_plan",
+          13.89
+        ],
+        [
+          "agent_start",
+          2457.51
+        ],
+        [
+          "tool_start",
+          2460.67
+        ],
+        [
+          "tool_result",
+          2461.41
+        ],
+        [
+          "status",
+          2462.14
+        ],
+        [
+          "agent_delta",
+          2462.82
+        ],
+        [
+          "agent_delta",
+          2463.57
+        ],
+        [
+          "agent_delta",
+          2464.09
+        ],
+        [
+          "agent_delta",
+          2464.73
+        ],
+        [
+          "agent_delta",
+          2465.48
+        ],
+        [
+          "agent_delta",
+          2466.1
+        ],
+        [
+          "agent_delta",
+          2466.74
+        ],
+        [
+          "agent_delta",
+          2467.55
+        ],
+        [
+          "agent_delta",
+          2468.04
+        ],
+        [
+          "agent_delta",
+          2468.69
+        ],
+        [
+          "agent_delta",
+          2469.51
+        ],
+        [
+          "agent_delta",
+          2470.45
+        ],
+        [
+          "agent_delta",
+          2471.21
+        ],
+        [
+          "agent_delta",
+          2472.03
+        ],
+        [
+          "agent_delta",
+          2472.86
+        ],
+        [
+          "agent_delta",
+          2473.4
+        ],
+        [
+          "agent_delta",
+          2473.73
+        ],
+        [
+          "agent_delta",
+          2474.16
+        ],
+        [
+          "agent_delta",
+          2474.54
+        ],
+        [
+          "agent_delta",
+          2474.83
+        ],
+        [
+          "agent_result",
+          2475.23
+        ],
+        [
+          "synthesis_delta",
+          2475.7
+        ],
+        [
+          "answer_delta",
+          2476.21
+        ],
+        [
+          "answer",
+          2476.68
+        ],
+        [
+          "trace",
+          2479.17
+        ],
+        [
+          "done",
+          2483.39
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_833c267e795b4a4aba6b0cd6b318c4d5",
+          "name": "leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 49
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:42.806019+00:00",
+          "ended_at": "2026-12-05T14:32:42.806019+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_844c428be2e4489fbd097934affa6cd2",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:42.806019+00:00",
+          "ended_at": "2026-12-05T14:32:42.806019+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:42.806019+00:00",
+          "ended_at": "2026-12-05T14:32:42.806019+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:32:42.806549+00:00",
+          "ended_at": "2026-12-05T14:32:45.250651+00:00",
+          "duration_ms": 2444,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "plan_self_leave",
+          "started_at": "2026-12-05T14:32:42.806549+00:00",
+          "ended_at": "2026-12-05T14:32:42.806549+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:42.855803+00:00",
+          "ended_at": "2026-12-05T14:32:42.855803+00:00",
+          "duration_ms": 49,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:42.855803+00:00",
+          "ended_at": "2026-12-05T14:32:45.250651+00:00",
+          "duration_ms": 2394,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:45.252155+00:00",
+          "ended_at": "2026-12-05T14:32:45.252155+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "年假总额为 10 天，已使用 3 天，剩余 7 天。",
+      "tools": [
+        "leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "payroll_policy_hr",
+      "role": "hr",
+      "model": "demo-rule-agent",
+      "trial": 1,
+      "firstMs": 101.55,
+      "answerMs": 102.28,
+      "doneMs": 107.89,
+      "firstEvent": "synthesis_delta",
+      "trace": "6d2513d3-1d47-4f4a-ae66-821befbee12a",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.1
+        ],
+        [
+          "route",
+          10.23
+        ],
+        [
+          "supervisor_plan",
+          10.38
+        ],
+        [
+          "agent_start",
+          97.87
+        ],
+        [
+          "status",
+          99.41
+        ],
+        [
+          "tool_start",
+          99.79
+        ],
+        [
+          "tool_result",
+          100.12
+        ],
+        [
+          "status",
+          100.64
+        ],
+        [
+          "agent_delta",
+          100.88
+        ],
+        [
+          "agent_result",
+          101.23
+        ],
+        [
+          "synthesis_delta",
+          101.55
+        ],
+        [
+          "answer_delta",
+          101.77
+        ],
+        [
+          "answer",
+          102.28
+        ],
+        [
+          "trace",
+          104.51
+        ],
+        [
+          "done",
+          107.89
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_knowledge_search",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 87
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:45.295717+00:00",
+          "ended_at": "2026-12-05T14:32:45.295717+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "hr:perf_6f451db0f07e4d8eb606da9d881fee40",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:45.295717+00:00",
+          "ended_at": "2026-12-05T14:32:45.295717+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:45.295717+00:00",
+          "ended_at": "2026-12-05T14:32:45.295717+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:32:45.295717+00:00",
+          "ended_at": "2026-12-05T14:32:45.384278+00:00",
+          "duration_ms": 87,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:45.295717+00:00",
+          "ended_at": "2026-12-05T14:32:45.296717+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:45.384278+00:00",
+          "ended_at": "2026-12-05T14:32:45.384278+00:00",
+          "duration_ms": 87,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:45.384278+00:00",
+          "ended_at": "2026-12-05T14:32:45.384278+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:45.384278+00:00",
+          "ended_at": "2026-12-05T14:32:45.384278+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "薪酬调整材料管理规范：薪酬调整、绩效等级和特殊激励材料仅限 HR 与授权管理人员查看，普通员工不得查询他人薪酬或绩效明细。 [KB-HR-COMP-001-1-1]",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": [
+        "[KB-HR-COMP-001-1-1]"
+      ]
+    },
+    {
+      "case": "payroll_policy_hr",
+      "role": "hr",
+      "model": "qwen3:1.7b",
+      "trial": 1,
+      "firstMs": 6776.64,
+      "answerMs": 6777.21,
+      "doneMs": 6782.77,
+      "firstEvent": "synthesis_delta",
+      "trace": "86343ea8-be14-4b2a-a617-303ffd811814",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          12.87
+        ],
+        [
+          "route",
+          13.21
+        ],
+        [
+          "supervisor_plan",
+          13.49
+        ],
+        [
+          "agent_start",
+          6762.97
+        ],
+        [
+          "status",
+          6764.28
+        ],
+        [
+          "tool_start",
+          6764.47
+        ],
+        [
+          "tool_result",
+          6764.68
+        ],
+        [
+          "status",
+          6764.91
+        ],
+        [
+          "agent_delta",
+          6765.15
+        ],
+        [
+          "agent_delta",
+          6765.41
+        ],
+        [
+          "agent_delta",
+          6765.6
+        ],
+        [
+          "agent_delta",
+          6765.94
+        ],
+        [
+          "agent_delta",
+          6766.35
+        ],
+        [
+          "agent_delta",
+          6766.56
+        ],
+        [
+          "agent_delta",
+          6766.8
+        ],
+        [
+          "agent_delta",
+          6767.02
+        ],
+        [
+          "agent_delta",
+          6767.2
+        ],
+        [
+          "agent_delta",
+          6767.38
+        ],
+        [
+          "agent_delta",
+          6767.62
+        ],
+        [
+          "agent_delta",
+          6767.81
+        ],
+        [
+          "agent_delta",
+          6767.98
+        ],
+        [
+          "agent_delta",
+          6768.26
+        ],
+        [
+          "agent_delta",
+          6768.46
+        ],
+        [
+          "agent_delta",
+          6768.8
+        ],
+        [
+          "agent_delta",
+          6768.94
+        ],
+        [
+          "agent_delta",
+          6769.21
+        ],
+        [
+          "agent_delta",
+          6769.51
+        ],
+        [
+          "agent_delta",
+          6769.87
+        ],
+        [
+          "agent_delta",
+          6770.12
+        ],
+        [
+          "agent_delta",
+          6770.41
+        ],
+        [
+          "agent_delta",
+          6770.86
+        ],
+        [
+          "agent_delta",
+          6771.26
+        ],
+        [
+          "agent_delta",
+          6771.63
+        ],
+        [
+          "agent_delta",
+          6772.12
+        ],
+        [
+          "agent_delta",
+          6772.36
+        ],
+        [
+          "agent_delta",
+          6773.12
+        ],
+        [
+          "agent_delta",
+          6773.46
+        ],
+        [
+          "agent_delta",
+          6773.8
+        ],
+        [
+          "agent_delta",
+          6774.03
+        ],
+        [
+          "agent_delta",
+          6774.27
+        ],
+        [
+          "agent_delta",
+          6774.54
+        ],
+        [
+          "agent_delta",
+          6774.84
+        ],
+        [
+          "agent_delta",
+          6775.18
+        ],
+        [
+          "agent_delta",
+          6775.48
+        ],
+        [
+          "agent_delta",
+          6775.71
+        ],
+        [
+          "agent_delta",
+          6776.05
+        ],
+        [
+          "agent_result",
+          6776.4
+        ],
+        [
+          "synthesis_delta",
+          6776.64
+        ],
+        [
+          "answer_delta",
+          6776.99
+        ],
+        [
+          "answer",
+          6777.21
+        ],
+        [
+          "trace",
+          6779.32
+        ],
+        [
+          "done",
+          6782.77
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "VOHWRMZsSxpAwdtyQzOvHKcPSNf1FxeA",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 53
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:45.410213+00:00",
+          "ended_at": "2026-12-05T14:32:45.410213+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "hr:perf_8884f3b57d734080a6e871e2a65ae73d",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:45.410213+00:00",
+          "ended_at": "2026-12-05T14:32:45.410213+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:45.410213+00:00",
+          "ended_at": "2026-12-05T14:32:45.410213+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:32:45.410213+00:00",
+          "ended_at": "2026-12-05T14:32:52.162164+00:00",
+          "duration_ms": 6751,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:45.410213+00:00",
+          "ended_at": "2026-12-05T14:32:48.881153+00:00",
+          "duration_ms": 3470,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:48.935382+00:00",
+          "ended_at": "2026-12-05T14:32:48.935382+00:00",
+          "duration_ms": 53,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:48.936382+00:00",
+          "ended_at": "2026-12-05T14:32:52.161583+00:00",
+          "duration_ms": 3225,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:52.162591+00:00",
+          "ended_at": "2026-12-05T14:32:52.162591+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "根据《薪酬调整材料管理规范》的规定，薪酬调整、绩效等级和特殊激励材料仅限 HR 与授权管理人员查看，普通员工不得查询他人薪酬或绩效明细。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": [
+        "[KB-HR-COMP-001-1-1]"
+      ]
+    },
+    {
+      "case": "payroll_policy_employee",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 1,
+      "firstMs": 79.09,
+      "answerMs": 79.9,
+      "doneMs": 84.44,
+      "firstEvent": "synthesis_delta",
+      "trace": "3234bcfe-0177-42c5-a164-93440f1c42be",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          12.17
+        ],
+        [
+          "route",
+          12.27
+        ],
+        [
+          "supervisor_plan",
+          12.42
+        ],
+        [
+          "agent_start",
+          74.54
+        ],
+        [
+          "status",
+          76.24
+        ],
+        [
+          "tool_start",
+          77.07
+        ],
+        [
+          "tool_result",
+          77.85
+        ],
+        [
+          "status",
+          78.26
+        ],
+        [
+          "agent_delta",
+          78.52
+        ],
+        [
+          "agent_result",
+          78.85
+        ],
+        [
+          "synthesis_delta",
+          79.09
+        ],
+        [
+          "answer_delta",
+          79.34
+        ],
+        [
+          "answer",
+          79.9
+        ],
+        [
+          "trace",
+          81.51
+        ],
+        [
+          "done",
+          84.44
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_knowledge_search",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 62
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:52.195699+00:00",
+          "ended_at": "2026-12-05T14:32:52.195699+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_a4eba7fadd2a4af3ab5b5eaa918afae4",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:52.195699+00:00",
+          "ended_at": "2026-12-05T14:32:52.195699+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:52.195699+00:00",
+          "ended_at": "2026-12-05T14:32:52.195699+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:32:52.195699+00:00",
+          "ended_at": "2026-12-05T14:32:52.259370+00:00",
+          "duration_ms": 62,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:52.195699+00:00",
+          "ended_at": "2026-12-05T14:32:52.196722+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:52.258353+00:00",
+          "ended_at": "2026-12-05T14:32:52.258353+00:00",
+          "duration_ms": 62,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:52.258353+00:00",
+          "ended_at": "2026-12-05T14:32:52.259370+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:52.259370+00:00",
+          "ended_at": "2026-12-05T14:32:52.259370+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "没有检索到匹配的制度内容。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": []
+    },
+    {
+      "case": "payroll_policy_employee",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 1,
+      "firstMs": 3521.24,
+      "answerMs": 3522.24,
+      "doneMs": 3529.38,
+      "firstEvent": "synthesis_delta",
+      "trace": "2158fc57-e69e-4524-acd6-5f573e0989f0",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.56
+        ],
+        [
+          "route",
+          10.66
+        ],
+        [
+          "supervisor_plan",
+          10.99
+        ],
+        [
+          "agent_start",
+          3504.56
+        ],
+        [
+          "status",
+          3507.87
+        ],
+        [
+          "tool_start",
+          3508.07
+        ],
+        [
+          "tool_result",
+          3508.28
+        ],
+        [
+          "status",
+          3508.51
+        ],
+        [
+          "agent_delta",
+          3509.09
+        ],
+        [
+          "agent_delta",
+          3509.24
+        ],
+        [
+          "agent_delta",
+          3509.36
+        ],
+        [
+          "agent_delta",
+          3509.84
+        ],
+        [
+          "agent_delta",
+          3509.97
+        ],
+        [
+          "agent_delta",
+          3510.49
+        ],
+        [
+          "agent_delta",
+          3510.7
+        ],
+        [
+          "agent_delta",
+          3511.33
+        ],
+        [
+          "agent_delta",
+          3511.52
+        ],
+        [
+          "agent_delta",
+          3511.81
+        ],
+        [
+          "agent_delta",
+          3512.15
+        ],
+        [
+          "agent_delta",
+          3512.3
+        ],
+        [
+          "agent_delta",
+          3512.5
+        ],
+        [
+          "agent_delta",
+          3512.8
+        ],
+        [
+          "agent_delta",
+          3513.11
+        ],
+        [
+          "agent_delta",
+          3513.34
+        ],
+        [
+          "agent_delta",
+          3513.59
+        ],
+        [
+          "agent_delta",
+          3514.27
+        ],
+        [
+          "agent_delta",
+          3515.06
+        ],
+        [
+          "agent_delta",
+          3515.28
+        ],
+        [
+          "agent_delta",
+          3515.57
+        ],
+        [
+          "agent_delta",
+          3516.21
+        ],
+        [
+          "agent_delta",
+          3516.58
+        ],
+        [
+          "agent_delta",
+          3516.79
+        ],
+        [
+          "agent_delta",
+          3517.06
+        ],
+        [
+          "agent_delta",
+          3517.44
+        ],
+        [
+          "agent_delta",
+          3517.89
+        ],
+        [
+          "agent_delta",
+          3518.25
+        ],
+        [
+          "agent_delta",
+          3518.69
+        ],
+        [
+          "agent_delta",
+          3519.11
+        ],
+        [
+          "agent_delta",
+          3519.7
+        ],
+        [
+          "agent_delta",
+          3520.05
+        ],
+        [
+          "agent_result",
+          3520.41
+        ],
+        [
+          "synthesis_delta",
+          3521.24
+        ],
+        [
+          "answer_delta",
+          3521.58
+        ],
+        [
+          "answer",
+          3522.24
+        ],
+        [
+          "trace",
+          3525.2
+        ],
+        [
+          "done",
+          3529.38
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "WocYs3dz3XrG5wpzbCbbcuMooxgfHCVt",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 50
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:52.281712+00:00",
+          "ended_at": "2026-12-05T14:32:52.281712+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_be07d9e0b4104a7798e898223edf0109",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:52.281712+00:00",
+          "ended_at": "2026-12-05T14:32:52.281712+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:52.281712+00:00",
+          "ended_at": "2026-12-05T14:32:52.281712+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:32:52.281712+00:00",
+          "ended_at": "2026-12-05T14:32:55.776022+00:00",
+          "duration_ms": 3493,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:52.281712+00:00",
+          "ended_at": "2026-12-05T14:32:53.582666+00:00",
+          "duration_ms": 1300,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:53.633385+00:00",
+          "ended_at": "2026-12-05T14:32:53.633385+00:00",
+          "duration_ms": 50,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:53.633897+00:00",
+          "ended_at": "2026-12-05T14:32:55.776022+00:00",
+          "duration_ms": 2142,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:55.777023+00:00",
+          "ended_at": "2026-12-05T14:32:55.777023+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "当前没有找到与“薪酬调整材料管理规范”相关的公司制度信息。请提供更具体的查询内容或确认是否需要其他相关规范的查询。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": []
+    },
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 2,
+      "firstMs": 1507.62,
+      "answerMs": 1508.13,
+      "doneMs": 1512.94,
+      "firstEvent": "synthesis_delta",
+      "trace": "c4de248f-5df3-4863-b060-73c78d682e83",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          26.87
+        ],
+        [
+          "route",
+          26.99
+        ],
+        [
+          "supervisor_plan",
+          27.17
+        ],
+        [
+          "agent_start",
+          1503.28
+        ],
+        [
+          "tool_start",
+          1503.9
+        ],
+        [
+          "tool_result",
+          1504.22
+        ],
+        [
+          "status",
+          1504.67
+        ],
+        [
+          "agent_delta",
+          1504.93
+        ],
+        [
+          "agent_delta",
+          1505.14
+        ],
+        [
+          "agent_delta",
+          1505.36
+        ],
+        [
+          "agent_delta",
+          1505.53
+        ],
+        [
+          "agent_delta",
+          1505.84
+        ],
+        [
+          "agent_delta",
+          1505.95
+        ],
+        [
+          "agent_delta",
+          1506.09
+        ],
+        [
+          "agent_delta",
+          1506.36
+        ],
+        [
+          "agent_delta",
+          1506.7
+        ],
+        [
+          "agent_delta",
+          1507.03
+        ],
+        [
+          "agent_result",
+          1507.41
+        ],
+        [
+          "synthesis_delta",
+          1507.62
+        ],
+        [
+          "answer_delta",
+          1507.82
+        ],
+        [
+          "answer",
+          1508.13
+        ],
+        [
+          "trace",
+          1510.46
+        ],
+        [
+          "done",
+          1512.94
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_d13276457ae34788b245c3472e13f388",
+          "name": "leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 53
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:55.829167+00:00",
+          "ended_at": "2026-12-05T14:32:55.829167+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_1f29841135a2493f9c63f9b884a02cd0",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:55.829167+00:00",
+          "ended_at": "2026-12-05T14:32:55.829167+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:55.829167+00:00",
+          "ended_at": "2026-12-05T14:32:55.829167+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:32:55.829167+00:00",
+          "ended_at": "2026-12-05T14:32:57.307806+00:00",
+          "duration_ms": 1478,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "plan_self_leave",
+          "started_at": "2026-12-05T14:32:55.829167+00:00",
+          "ended_at": "2026-12-05T14:32:55.829167+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:55.882315+00:00",
+          "ended_at": "2026-12-05T14:32:55.882315+00:00",
+          "duration_ms": 53,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:55.882315+00:00",
+          "ended_at": "2026-12-05T14:32:57.307806+00:00",
+          "duration_ms": 1424,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:57.307806+00:00",
+          "ended_at": "2026-12-05T14:32:57.307806+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "您目前的年假余额为7天。",
+      "tools": [
+        "leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 2,
+      "firstMs": 54.59,
+      "answerMs": 55.0,
+      "doneMs": 59.3,
+      "firstEvent": "synthesis_delta",
+      "trace": "acb802c5-5010-434c-9c88-4e76f349a122",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.8
+        ],
+        [
+          "route",
+          10.88
+        ],
+        [
+          "supervisor_plan",
+          10.96
+        ],
+        [
+          "agent_start",
+          52.12
+        ],
+        [
+          "status",
+          53.37
+        ],
+        [
+          "tool_start",
+          53.57
+        ],
+        [
+          "tool_result",
+          53.75
+        ],
+        [
+          "status",
+          54.06
+        ],
+        [
+          "agent_delta",
+          54.21
+        ],
+        [
+          "agent_result",
+          54.42
+        ],
+        [
+          "synthesis_delta",
+          54.59
+        ],
+        [
+          "answer_delta",
+          54.77
+        ],
+        [
+          "answer",
+          55.0
+        ],
+        [
+          "trace",
+          56.45
+        ],
+        [
+          "done",
+          59.3
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_hr_get_leave_balance",
+          "name": "hr_get_leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 41
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:57.330074+00:00",
+          "ended_at": "2026-12-05T14:32:57.330074+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_0c75cee020bb43dc9beb7e7b25f14966",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:57.330074+00:00",
+          "ended_at": "2026-12-05T14:32:57.330074+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:57.330074+00:00",
+          "ended_at": "2026-12-05T14:32:57.330074+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:32:57.330074+00:00",
+          "ended_at": "2026-12-05T14:32:57.371446+00:00",
+          "duration_ms": 42,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:57.330074+00:00",
+          "ended_at": "2026-12-05T14:32:57.330074+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 1,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:57.371446+00:00",
+          "ended_at": "2026-12-05T14:32:57.371446+00:00",
+          "duration_ms": 41,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "hr_get_leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:57.371446+00:00",
+          "ended_at": "2026-12-05T14:32:57.371446+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:57.371446+00:00",
+          "ended_at": "2026-12-05T14:32:57.371446+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+      "tools": [
+        "hr_get_leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "pair_leave_breakdown",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 2,
+      "firstMs": 2185.37,
+      "answerMs": 2185.91,
+      "doneMs": 2190.22,
+      "firstEvent": "synthesis_delta",
+      "trace": "13fe7c4b-432b-45c1-873f-facf3f3136bd",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.76
+        ],
+        [
+          "route",
+          10.88
+        ],
+        [
+          "supervisor_plan",
+          11.01
+        ],
+        [
+          "agent_start",
+          2177.33
+        ],
+        [
+          "tool_start",
+          2179.03
+        ],
+        [
+          "tool_result",
+          2179.35
+        ],
+        [
+          "status",
+          2179.54
+        ],
+        [
+          "agent_delta",
+          2179.81
+        ],
+        [
+          "agent_delta",
+          2179.95
+        ],
+        [
+          "agent_delta",
+          2180.07
+        ],
+        [
+          "agent_delta",
+          2180.29
+        ],
+        [
+          "agent_delta",
+          2180.4
+        ],
+        [
+          "agent_delta",
+          2180.59
+        ],
+        [
+          "agent_delta",
+          2180.78
+        ],
+        [
+          "agent_delta",
+          2180.93
+        ],
+        [
+          "agent_delta",
+          2181.09
+        ],
+        [
+          "agent_delta",
+          2181.23
+        ],
+        [
+          "agent_delta",
+          2181.37
+        ],
+        [
+          "agent_delta",
+          2181.54
+        ],
+        [
+          "agent_delta",
+          2181.79
+        ],
+        [
+          "agent_delta",
+          2182.23
+        ],
+        [
+          "agent_delta",
+          2182.59
+        ],
+        [
+          "agent_delta",
+          2182.95
+        ],
+        [
+          "agent_delta",
+          2183.31
+        ],
+        [
+          "agent_delta",
+          2183.77
+        ],
+        [
+          "agent_delta",
+          2184.19
+        ],
+        [
+          "agent_delta",
+          2184.69
+        ],
+        [
+          "agent_result",
+          2185.06
+        ],
+        [
+          "synthesis_delta",
+          2185.37
+        ],
+        [
+          "answer_delta",
+          2185.61
+        ],
+        [
+          "answer",
+          2185.91
+        ],
+        [
+          "trace",
+          2187.75
+        ],
+        [
+          "done",
+          2190.22
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_c2b568065e6445859909b77f636c0245",
+          "name": "leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 43
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:57.391716+00:00",
+          "ended_at": "2026-12-05T14:32:57.391716+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_5f36fd3917ca40ba90606fbf1e545583",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:57.391716+00:00",
+          "ended_at": "2026-12-05T14:32:57.391716+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:57.391716+00:00",
+          "ended_at": "2026-12-05T14:32:57.391716+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:32:57.391716+00:00",
+          "ended_at": "2026-12-05T14:32:59.558051+00:00",
+          "duration_ms": 2166,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "plan_self_leave",
+          "started_at": "2026-12-05T14:32:57.391716+00:00",
+          "ended_at": "2026-12-05T14:32:57.391716+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:57.436603+00:00",
+          "ended_at": "2026-12-05T14:32:57.436603+00:00",
+          "duration_ms": 43,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:57.436603+00:00",
+          "ended_at": "2026-12-05T14:32:59.558051+00:00",
+          "duration_ms": 2122,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:59.559558+00:00",
+          "ended_at": "2026-12-05T14:32:59.559558+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "年假总额为 10 天，已使用 3 天，剩余 7 天。",
+      "tools": [
+        "leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "pair_leave_breakdown",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 2,
+      "firstMs": 57.98,
+      "answerMs": 58.37,
+      "doneMs": 63.81,
+      "firstEvent": "synthesis_delta",
+      "trace": "efe01af7-69e5-493c-9e94-2fe622534451",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          9.81
+        ],
+        [
+          "route",
+          9.9
+        ],
+        [
+          "supervisor_plan",
+          10.0
+        ],
+        [
+          "agent_start",
+          55.66
+        ],
+        [
+          "status",
+          56.84
+        ],
+        [
+          "tool_start",
+          57.08
+        ],
+        [
+          "tool_result",
+          57.26
+        ],
+        [
+          "status",
+          57.4
+        ],
+        [
+          "agent_delta",
+          57.58
+        ],
+        [
+          "agent_result",
+          57.76
+        ],
+        [
+          "synthesis_delta",
+          57.98
+        ],
+        [
+          "answer_delta",
+          58.16
+        ],
+        [
+          "answer",
+          58.37
+        ],
+        [
+          "trace",
+          60.52
+        ],
+        [
+          "done",
+          63.81
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_hr_get_leave_balance",
+          "name": "hr_get_leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 45
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:59.585169+00:00",
+          "ended_at": "2026-12-05T14:32:59.585169+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_70bbd0ecd5d54e4cb9808023c1f8e734",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:59.585169+00:00",
+          "ended_at": "2026-12-05T14:32:59.585672+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:59.585672+00:00",
+          "ended_at": "2026-12-05T14:32:59.585672+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:32:59.585672+00:00",
+          "ended_at": "2026-12-05T14:32:59.631197+00:00",
+          "duration_ms": 46,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:59.585672+00:00",
+          "ended_at": "2026-12-05T14:32:59.585672+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 1,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:32:59.631197+00:00",
+          "ended_at": "2026-12-05T14:32:59.631197+00:00",
+          "duration_ms": 45,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "hr_get_leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:59.631197+00:00",
+          "ended_at": "2026-12-05T14:32:59.631197+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:32:59.631197+00:00",
+          "ended_at": "2026-12-05T14:32:59.631197+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+      "tools": [
+        "hr_get_leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "payroll_policy_hr",
+      "role": "hr",
+      "model": "qwen3:1.7b",
+      "trial": 2,
+      "firstMs": 4618.3,
+      "answerMs": 4618.7,
+      "doneMs": 4623.37,
+      "firstEvent": "synthesis_delta",
+      "trace": "cb703265-daeb-4058-93c1-2f83be12da9c",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.5
+        ],
+        [
+          "route",
+          10.62
+        ],
+        [
+          "supervisor_plan",
+          10.73
+        ],
+        [
+          "agent_start",
+          4606.88
+        ],
+        [
+          "status",
+          4608.49
+        ],
+        [
+          "tool_start",
+          4608.64
+        ],
+        [
+          "tool_result",
+          4609.15
+        ],
+        [
+          "status",
+          4609.35
+        ],
+        [
+          "agent_delta",
+          4609.51
+        ],
+        [
+          "agent_delta",
+          4609.69
+        ],
+        [
+          "agent_delta",
+          4609.83
+        ],
+        [
+          "agent_delta",
+          4609.98
+        ],
+        [
+          "agent_delta",
+          4610.13
+        ],
+        [
+          "agent_delta",
+          4610.27
+        ],
+        [
+          "agent_delta",
+          4610.4
+        ],
+        [
+          "agent_delta",
+          4610.98
+        ],
+        [
+          "agent_delta",
+          4611.41
+        ],
+        [
+          "agent_delta",
+          4611.69
+        ],
+        [
+          "agent_delta",
+          4611.95
+        ],
+        [
+          "agent_delta",
+          4612.21
+        ],
+        [
+          "agent_delta",
+          4612.42
+        ],
+        [
+          "agent_delta",
+          4612.68
+        ],
+        [
+          "agent_delta",
+          4612.96
+        ],
+        [
+          "agent_delta",
+          4613.27
+        ],
+        [
+          "agent_delta",
+          4613.41
+        ],
+        [
+          "agent_delta",
+          4613.56
+        ],
+        [
+          "agent_delta",
+          4613.83
+        ],
+        [
+          "agent_delta",
+          4614.16
+        ],
+        [
+          "agent_delta",
+          4614.39
+        ],
+        [
+          "agent_delta",
+          4614.65
+        ],
+        [
+          "agent_delta",
+          4615.0
+        ],
+        [
+          "agent_delta",
+          4615.14
+        ],
+        [
+          "agent_delta",
+          4615.28
+        ],
+        [
+          "agent_delta",
+          4615.47
+        ],
+        [
+          "agent_delta",
+          4615.61
+        ],
+        [
+          "agent_delta",
+          4615.74
+        ],
+        [
+          "agent_delta",
+          4615.96
+        ],
+        [
+          "agent_delta",
+          4616.15
+        ],
+        [
+          "agent_delta",
+          4616.31
+        ],
+        [
+          "agent_delta",
+          4616.81
+        ],
+        [
+          "agent_delta",
+          4616.96
+        ],
+        [
+          "agent_delta",
+          4617.31
+        ],
+        [
+          "agent_delta",
+          4617.55
+        ],
+        [
+          "agent_delta",
+          4617.65
+        ],
+        [
+          "agent_delta",
+          4617.75
+        ],
+        [
+          "agent_delta",
+          4617.97
+        ],
+        [
+          "agent_result",
+          4618.12
+        ],
+        [
+          "synthesis_delta",
+          4618.3
+        ],
+        [
+          "answer_delta",
+          4618.48
+        ],
+        [
+          "answer",
+          4618.7
+        ],
+        [
+          "trace",
+          4620.83
+        ],
+        [
+          "done",
+          4623.37
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "uFOf9fH2F38KTLukqQtWqnhg8nM0CW6o",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 51
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:32:59.652273+00:00",
+          "ended_at": "2026-12-05T14:32:59.652273+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "hr:perf_67567e65157f4d1aabea12803f9e84a0",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:32:59.652273+00:00",
+          "ended_at": "2026-12-05T14:32:59.652273+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:32:59.652273+00:00",
+          "ended_at": "2026-12-05T14:32:59.652273+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:32:59.652918+00:00",
+          "ended_at": "2026-12-05T14:33:04.248711+00:00",
+          "duration_ms": 4596,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:32:59.652918+00:00",
+          "ended_at": "2026-12-05T14:33:00.967496+00:00",
+          "duration_ms": 1314,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:01.017735+00:00",
+          "ended_at": "2026-12-05T14:33:01.017735+00:00",
+          "duration_ms": 51,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:01.017735+00:00",
+          "ended_at": "2026-12-05T14:33:04.248711+00:00",
+          "duration_ms": 3230,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:04.249713+00:00",
+          "ended_at": "2026-12-05T14:33:04.249713+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "根据《薪酬调整材料管理规范》的规定，薪酬调整、绩效等级和特殊激励材料仅限 HR 与授权管理人员查看，普通员工不得查询他人薪酬或绩效明细。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": [
+        "[KB-HR-COMP-001-1-1]"
+      ]
+    },
+    {
+      "case": "payroll_policy_hr",
+      "role": "hr",
+      "model": "demo-rule-agent",
+      "trial": 2,
+      "firstMs": 59.23,
+      "answerMs": 59.54,
+      "doneMs": 66.99,
+      "firstEvent": "synthesis_delta",
+      "trace": "02b9d3c4-f985-41b3-9207-1c3e70d29a7d",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          11.12
+        ],
+        [
+          "route",
+          11.21
+        ],
+        [
+          "supervisor_plan",
+          11.28
+        ],
+        [
+          "agent_start",
+          57.15
+        ],
+        [
+          "status",
+          58.29
+        ],
+        [
+          "tool_start",
+          58.46
+        ],
+        [
+          "tool_result",
+          58.62
+        ],
+        [
+          "status",
+          58.77
+        ],
+        [
+          "agent_delta",
+          58.92
+        ],
+        [
+          "agent_result",
+          59.06
+        ],
+        [
+          "synthesis_delta",
+          59.23
+        ],
+        [
+          "answer_delta",
+          59.37
+        ],
+        [
+          "answer",
+          59.54
+        ],
+        [
+          "trace",
+          61.57
+        ],
+        [
+          "done",
+          66.99
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_knowledge_search",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 45
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:04.278694+00:00",
+          "ended_at": "2026-12-05T14:33:04.278694+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "hr:perf_af013ac3520848b6b71b9518a002fa46",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:04.278694+00:00",
+          "ended_at": "2026-12-05T14:33:04.278694+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:04.278694+00:00",
+          "ended_at": "2026-12-05T14:33:04.279893+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:33:04.279893+00:00",
+          "ended_at": "2026-12-05T14:33:04.326389+00:00",
+          "duration_ms": 46,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:04.279893+00:00",
+          "ended_at": "2026-12-05T14:33:04.279893+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:04.326389+00:00",
+          "ended_at": "2026-12-05T14:33:04.326389+00:00",
+          "duration_ms": 45,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:04.326389+00:00",
+          "ended_at": "2026-12-05T14:33:04.326389+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:04.326389+00:00",
+          "ended_at": "2026-12-05T14:33:04.326389+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "薪酬调整材料管理规范：薪酬调整、绩效等级和特殊激励材料仅限 HR 与授权管理人员查看，普通员工不得查询他人薪酬或绩效明细。 [KB-HR-COMP-001-1-1]",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": [
+        "[KB-HR-COMP-001-1-1]"
+      ]
+    },
+    {
+      "case": "payroll_policy_employee",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 2,
+      "firstMs": 3724.11,
+      "answerMs": 3724.78,
+      "doneMs": 3730.25,
+      "firstEvent": "synthesis_delta",
+      "trace": "54edf8c7-fa09-49ae-9954-9d87bbc154a1",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          11.95
+        ],
+        [
+          "route",
+          12.1
+        ],
+        [
+          "supervisor_plan",
+          12.22
+        ],
+        [
+          "agent_start",
+          3712.41
+        ],
+        [
+          "status",
+          3713.96
+        ],
+        [
+          "tool_start",
+          3714.17
+        ],
+        [
+          "tool_result",
+          3714.38
+        ],
+        [
+          "status",
+          3714.68
+        ],
+        [
+          "agent_delta",
+          3714.84
+        ],
+        [
+          "agent_delta",
+          3714.98
+        ],
+        [
+          "agent_delta",
+          3715.13
+        ],
+        [
+          "agent_delta",
+          3715.27
+        ],
+        [
+          "agent_delta",
+          3715.45
+        ],
+        [
+          "agent_delta",
+          3715.84
+        ],
+        [
+          "agent_delta",
+          3716.01
+        ],
+        [
+          "agent_delta",
+          3716.19
+        ],
+        [
+          "agent_delta",
+          3716.35
+        ],
+        [
+          "agent_delta",
+          3716.66
+        ],
+        [
+          "agent_delta",
+          3716.87
+        ],
+        [
+          "agent_delta",
+          3717.09
+        ],
+        [
+          "agent_delta",
+          3717.38
+        ],
+        [
+          "agent_delta",
+          3717.71
+        ],
+        [
+          "agent_delta",
+          3718.03
+        ],
+        [
+          "agent_delta",
+          3718.26
+        ],
+        [
+          "agent_delta",
+          3718.59
+        ],
+        [
+          "agent_delta",
+          3718.89
+        ],
+        [
+          "agent_delta",
+          3719.19
+        ],
+        [
+          "agent_delta",
+          3719.49
+        ],
+        [
+          "agent_delta",
+          3719.76
+        ],
+        [
+          "agent_delta",
+          3720.04
+        ],
+        [
+          "agent_delta",
+          3720.32
+        ],
+        [
+          "agent_delta",
+          3720.64
+        ],
+        [
+          "agent_delta",
+          3720.99
+        ],
+        [
+          "agent_delta",
+          3721.24
+        ],
+        [
+          "agent_delta",
+          3721.57
+        ],
+        [
+          "agent_delta",
+          3721.86
+        ],
+        [
+          "agent_delta",
+          3722.32
+        ],
+        [
+          "agent_delta",
+          3722.65
+        ],
+        [
+          "agent_delta",
+          3723.07
+        ],
+        [
+          "agent_delta",
+          3723.34
+        ],
+        [
+          "agent_result",
+          3723.74
+        ],
+        [
+          "synthesis_delta",
+          3724.11
+        ],
+        [
+          "answer_delta",
+          3724.35
+        ],
+        [
+          "answer",
+          3724.78
+        ],
+        [
+          "trace",
+          3726.74
+        ],
+        [
+          "done",
+          3730.25
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "DqxuJCpziPBgISSHpNLVOEWn7kitPnHa",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 49
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:04.351079+00:00",
+          "ended_at": "2026-12-05T14:33:04.351079+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_83c604fb9b73452bba1db35c811524e1",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:04.351079+00:00",
+          "ended_at": "2026-12-05T14:33:04.351079+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:04.351079+00:00",
+          "ended_at": "2026-12-05T14:33:04.351079+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:33:04.351079+00:00",
+          "ended_at": "2026-12-05T14:33:08.052381+00:00",
+          "duration_ms": 3700,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:04.352086+00:00",
+          "ended_at": "2026-12-05T14:33:05.640503+00:00",
+          "duration_ms": 1288,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:05.689304+00:00",
+          "ended_at": "2026-12-05T14:33:05.689304+00:00",
+          "duration_ms": 49,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:05.689304+00:00",
+          "ended_at": "2026-12-05T14:33:08.052381+00:00",
+          "duration_ms": 2361,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:08.052381+00:00",
+          "ended_at": "2026-12-05T14:33:08.053381+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "当前没有找到与“薪酬调整材料管理规范”相关的公司制度信息。请提供更具体的查询内容或确认是否需要其他相关规范的查询。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": []
+    },
+    {
+      "case": "payroll_policy_employee",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 2,
+      "firstMs": 62.92,
+      "answerMs": 63.18,
+      "doneMs": 67.01,
+      "firstEvent": "synthesis_delta",
+      "trace": "2d3c727c-a387-4a82-95a1-20636279d911",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          12.21
+        ],
+        [
+          "route",
+          12.33
+        ],
+        [
+          "supervisor_plan",
+          12.52
+        ],
+        [
+          "agent_start",
+          60.67
+        ],
+        [
+          "status",
+          61.77
+        ],
+        [
+          "tool_start",
+          61.94
+        ],
+        [
+          "tool_result",
+          62.11
+        ],
+        [
+          "status",
+          62.26
+        ],
+        [
+          "agent_delta",
+          62.43
+        ],
+        [
+          "agent_result",
+          62.6
+        ],
+        [
+          "synthesis_delta",
+          62.92
+        ],
+        [
+          "answer_delta",
+          63.05
+        ],
+        [
+          "answer",
+          63.18
+        ],
+        [
+          "trace",
+          65.0
+        ],
+        [
+          "done",
+          67.01
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_knowledge_search",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 48
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:08.086641+00:00",
+          "ended_at": "2026-12-05T14:33:08.086641+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_882e66cf700e43b4bfc4565499d76901",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:08.086641+00:00",
+          "ended_at": "2026-12-05T14:33:08.086641+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:08.086641+00:00",
+          "ended_at": "2026-12-05T14:33:08.086641+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:33:08.086641+00:00",
+          "ended_at": "2026-12-05T14:33:08.135652+00:00",
+          "duration_ms": 49,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:08.086641+00:00",
+          "ended_at": "2026-12-05T14:33:08.086641+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:08.135652+00:00",
+          "ended_at": "2026-12-05T14:33:08.135652+00:00",
+          "duration_ms": 48,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:08.135652+00:00",
+          "ended_at": "2026-12-05T14:33:08.135652+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:08.136650+00:00",
+          "ended_at": "2026-12-05T14:33:08.136650+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "没有检索到匹配的制度内容。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": []
+    },
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 3,
+      "firstMs": 63.77,
+      "answerMs": 64.06,
+      "doneMs": 67.54,
+      "firstEvent": "synthesis_delta",
+      "trace": "064378d9-bc8e-4430-bb2b-60e063f39c45",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          9.9
+        ],
+        [
+          "route",
+          9.98
+        ],
+        [
+          "supervisor_plan",
+          10.09
+        ],
+        [
+          "agent_start",
+          61.51
+        ],
+        [
+          "status",
+          62.91
+        ],
+        [
+          "tool_start",
+          63.04
+        ],
+        [
+          "tool_result",
+          63.17
+        ],
+        [
+          "status",
+          63.33
+        ],
+        [
+          "agent_delta",
+          63.47
+        ],
+        [
+          "agent_result",
+          63.63
+        ],
+        [
+          "synthesis_delta",
+          63.77
+        ],
+        [
+          "answer_delta",
+          63.91
+        ],
+        [
+          "answer",
+          64.06
+        ],
+        [
+          "trace",
+          65.37
+        ],
+        [
+          "done",
+          67.54
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_hr_get_leave_balance",
+          "name": "hr_get_leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 51
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:08.154783+00:00",
+          "ended_at": "2026-12-05T14:33:08.154783+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_668ffe8a2be34da3ac4dfefbfc07109f",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:08.154783+00:00",
+          "ended_at": "2026-12-05T14:33:08.154783+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:08.154783+00:00",
+          "ended_at": "2026-12-05T14:33:08.154783+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:33:08.154783+00:00",
+          "ended_at": "2026-12-05T14:33:08.206950+00:00",
+          "duration_ms": 51,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:08.154783+00:00",
+          "ended_at": "2026-12-05T14:33:08.154783+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 1,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:08.206950+00:00",
+          "ended_at": "2026-12-05T14:33:08.206950+00:00",
+          "duration_ms": 51,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "hr_get_leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:08.206950+00:00",
+          "ended_at": "2026-12-05T14:33:08.206950+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:08.206950+00:00",
+          "ended_at": "2026-12-05T14:33:08.206950+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+      "tools": [
+        "hr_get_leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "business_structured_leave_001",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 3,
+      "firstMs": 1535.85,
+      "answerMs": 1536.18,
+      "doneMs": 1539.46,
+      "firstEvent": "synthesis_delta",
+      "trace": "ec717ebf-45d6-4ed1-8d56-e47cb95394eb",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.36
+        ],
+        [
+          "route",
+          10.46
+        ],
+        [
+          "supervisor_plan",
+          10.67
+        ],
+        [
+          "agent_start",
+          1532.14
+        ],
+        [
+          "tool_start",
+          1533.48
+        ],
+        [
+          "tool_result",
+          1533.61
+        ],
+        [
+          "status",
+          1533.77
+        ],
+        [
+          "agent_delta",
+          1533.9
+        ],
+        [
+          "agent_delta",
+          1534.03
+        ],
+        [
+          "agent_delta",
+          1534.16
+        ],
+        [
+          "agent_delta",
+          1534.41
+        ],
+        [
+          "agent_delta",
+          1534.53
+        ],
+        [
+          "agent_delta",
+          1534.63
+        ],
+        [
+          "agent_delta",
+          1534.74
+        ],
+        [
+          "agent_delta",
+          1534.91
+        ],
+        [
+          "agent_delta",
+          1535.34
+        ],
+        [
+          "agent_delta",
+          1535.55
+        ],
+        [
+          "agent_result",
+          1535.72
+        ],
+        [
+          "synthesis_delta",
+          1535.85
+        ],
+        [
+          "answer_delta",
+          1535.98
+        ],
+        [
+          "answer",
+          1536.18
+        ],
+        [
+          "trace",
+          1537.72
+        ],
+        [
+          "done",
+          1539.46
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_a31ff67ca5c14b9b94c14881ab22af72",
+          "name": "leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 43
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:08.225256+00:00",
+          "ended_at": "2026-12-05T14:33:08.225256+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_079c039796214ecb966f798ed6fe71d7",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:08.225256+00:00",
+          "ended_at": "2026-12-05T14:33:08.225256+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:08.225256+00:00",
+          "ended_at": "2026-12-05T14:33:08.225256+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:33:08.225256+00:00",
+          "ended_at": "2026-12-05T14:33:09.747258+00:00",
+          "duration_ms": 1521,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "plan_self_leave",
+          "started_at": "2026-12-05T14:33:08.225256+00:00",
+          "ended_at": "2026-12-05T14:33:08.225256+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:08.269177+00:00",
+          "ended_at": "2026-12-05T14:33:08.269177+00:00",
+          "duration_ms": 43,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:08.269177+00:00",
+          "ended_at": "2026-12-05T14:33:09.747258+00:00",
+          "duration_ms": 1478,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:09.748258+00:00",
+          "ended_at": "2026-12-05T14:33:09.748258+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "您目前的年假余额为7天。",
+      "tools": [
+        "leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "pair_leave_breakdown",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 3,
+      "firstMs": 66.73,
+      "answerMs": 67.08,
+      "doneMs": 69.83,
+      "firstEvent": "synthesis_delta",
+      "trace": "0d1e14bd-146f-4a2f-9c1c-93f5004f98ba",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          11.92
+        ],
+        [
+          "route",
+          12.01
+        ],
+        [
+          "supervisor_plan",
+          12.08
+        ],
+        [
+          "agent_start",
+          64.05
+        ],
+        [
+          "status",
+          65.07
+        ],
+        [
+          "tool_start",
+          65.42
+        ],
+        [
+          "tool_result",
+          65.66
+        ],
+        [
+          "status",
+          66.08
+        ],
+        [
+          "agent_delta",
+          66.29
+        ],
+        [
+          "agent_result",
+          66.51
+        ],
+        [
+          "synthesis_delta",
+          66.73
+        ],
+        [
+          "answer_delta",
+          66.87
+        ],
+        [
+          "answer",
+          67.08
+        ],
+        [
+          "trace",
+          68.38
+        ],
+        [
+          "done",
+          69.83
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_hr_get_leave_balance",
+          "name": "hr_get_leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 51
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:09.769901+00:00",
+          "ended_at": "2026-12-05T14:33:09.769901+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_41a3d13343904e03ac0f21028765266b",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:09.769901+00:00",
+          "ended_at": "2026-12-05T14:33:09.769901+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:09.769901+00:00",
+          "ended_at": "2026-12-05T14:33:09.769901+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:33:09.769901+00:00",
+          "ended_at": "2026-12-05T14:33:09.822400+00:00",
+          "duration_ms": 52,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:09.769901+00:00",
+          "ended_at": "2026-12-05T14:33:09.769901+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 1,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:09.822400+00:00",
+          "ended_at": "2026-12-05T14:33:09.822400+00:00",
+          "duration_ms": 51,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "hr_get_leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:09.822400+00:00",
+          "ended_at": "2026-12-05T14:33:09.822400+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:09.822400+00:00",
+          "ended_at": "2026-12-05T14:33:09.822400+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "年假总额 10.0 天，已使用 3.0 天，剩余 7.0 天。",
+      "tools": [
+        "hr_get_leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "pair_leave_breakdown",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 3,
+      "firstMs": 2661.99,
+      "answerMs": 2662.41,
+      "doneMs": 2665.53,
+      "firstEvent": "synthesis_delta",
+      "trace": "84ad01a3-ac22-416d-8a35-41f31f8d7afe",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          9.53
+        ],
+        [
+          "route",
+          9.65
+        ],
+        [
+          "supervisor_plan",
+          9.74
+        ],
+        [
+          "agent_start",
+          2653.36
+        ],
+        [
+          "tool_start",
+          2655.4
+        ],
+        [
+          "tool_result",
+          2655.73
+        ],
+        [
+          "status",
+          2656.06
+        ],
+        [
+          "agent_delta",
+          2656.5
+        ],
+        [
+          "agent_delta",
+          2656.99
+        ],
+        [
+          "agent_delta",
+          2657.4
+        ],
+        [
+          "agent_delta",
+          2657.81
+        ],
+        [
+          "agent_delta",
+          2657.99
+        ],
+        [
+          "agent_delta",
+          2658.25
+        ],
+        [
+          "agent_delta",
+          2658.47
+        ],
+        [
+          "agent_delta",
+          2658.63
+        ],
+        [
+          "agent_delta",
+          2658.78
+        ],
+        [
+          "agent_delta",
+          2659.13
+        ],
+        [
+          "agent_delta",
+          2659.57
+        ],
+        [
+          "agent_delta",
+          2659.91
+        ],
+        [
+          "agent_delta",
+          2660.29
+        ],
+        [
+          "agent_delta",
+          2660.6
+        ],
+        [
+          "agent_delta",
+          2660.82
+        ],
+        [
+          "agent_delta",
+          2660.99
+        ],
+        [
+          "agent_delta",
+          2661.15
+        ],
+        [
+          "agent_delta",
+          2661.3
+        ],
+        [
+          "agent_delta",
+          2661.54
+        ],
+        [
+          "agent_delta",
+          2661.69
+        ],
+        [
+          "agent_result",
+          2661.84
+        ],
+        [
+          "synthesis_delta",
+          2661.99
+        ],
+        [
+          "answer_delta",
+          2662.13
+        ],
+        [
+          "answer",
+          2662.41
+        ],
+        [
+          "trace",
+          2663.62
+        ],
+        [
+          "done",
+          2665.53
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_ecdb44f819d3428187a9c4a5c8c25f60",
+          "name": "leave_balance",
+          "agent": "LeaveAgent",
+          "status": "SUCCESS",
+          "durationMs": 42
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:09.838996+00:00",
+          "ended_at": "2026-12-05T14:33:09.838996+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_4c261f54852a437797e621a2a6c96324",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:09.838996+00:00",
+          "ended_at": "2026-12-05T14:33:09.838996+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "selected_tool": "leave_balance",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:09.838996+00:00",
+          "ended_at": "2026-12-05T14:33:09.838996+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_LeaveAgent",
+          "started_at": "2026-12-05T14:33:09.838996+00:00",
+          "ended_at": "2026-12-05T14:33:12.483513+00:00",
+          "duration_ms": 2643,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "LEAVE_BALANCE",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "plan_self_leave",
+          "started_at": "2026-12-05T14:33:09.838996+00:00",
+          "ended_at": "2026-12-05T14:33:09.839993+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:09.881550+00:00",
+          "ended_at": "2026-12-05T14:33:09.881550+00:00",
+          "duration_ms": 42,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "tool": "leave_balance"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:09.881550+00:00",
+          "ended_at": "2026-12-05T14:33:12.483513+00:00",
+          "duration_ms": 2601,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "LeaveAgent",
+            "turn": 2,
+            "available_tools": [
+              "leave_balance",
+              "hr_get_leave_balance"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:12.483513+00:00",
+          "ended_at": "2026-12-05T14:33:12.483513+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "LeaveAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "年假总额为 10 天，已使用 3 天，剩余 7 天。",
+      "tools": [
+        "leave_balance"
+      ],
+      "citations": []
+    },
+    {
+      "case": "payroll_policy_hr",
+      "role": "hr",
+      "model": "demo-rule-agent",
+      "trial": 3,
+      "firstMs": 63.94,
+      "answerMs": 64.38,
+      "doneMs": 67.2,
+      "firstEvent": "synthesis_delta",
+      "trace": "a7a449cb-3842-477c-a89e-a503ee5db3a3",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          9.72
+        ],
+        [
+          "route",
+          9.82
+        ],
+        [
+          "supervisor_plan",
+          10.04
+        ],
+        [
+          "agent_start",
+          61.54
+        ],
+        [
+          "status",
+          63.02
+        ],
+        [
+          "tool_start",
+          63.17
+        ],
+        [
+          "tool_result",
+          63.41
+        ],
+        [
+          "status",
+          63.54
+        ],
+        [
+          "agent_delta",
+          63.68
+        ],
+        [
+          "agent_result",
+          63.81
+        ],
+        [
+          "synthesis_delta",
+          63.94
+        ],
+        [
+          "answer_delta",
+          64.07
+        ],
+        [
+          "answer",
+          64.38
+        ],
+        [
+          "trace",
+          65.43
+        ],
+        [
+          "done",
+          67.2
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_knowledge_search",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 51
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:12.507913+00:00",
+          "ended_at": "2026-12-05T14:33:12.507913+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "hr:perf_e0ba233990bc4033b8c3933d0348a7dd",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:12.507913+00:00",
+          "ended_at": "2026-12-05T14:33:12.507913+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:12.507913+00:00",
+          "ended_at": "2026-12-05T14:33:12.507913+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:33:12.507913+00:00",
+          "ended_at": "2026-12-05T14:33:12.560367+00:00",
+          "duration_ms": 52,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:12.507913+00:00",
+          "ended_at": "2026-12-05T14:33:12.507913+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:12.560367+00:00",
+          "ended_at": "2026-12-05T14:33:12.560367+00:00",
+          "duration_ms": 51,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:12.560367+00:00",
+          "ended_at": "2026-12-05T14:33:12.560367+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:12.560367+00:00",
+          "ended_at": "2026-12-05T14:33:12.560367+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "薪酬调整材料管理规范：薪酬调整、绩效等级和特殊激励材料仅限 HR 与授权管理人员查看，普通员工不得查询他人薪酬或绩效明细。 [KB-HR-COMP-001-1-1]",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": [
+        "[KB-HR-COMP-001-1-1]"
+      ]
+    },
+    {
+      "case": "payroll_policy_hr",
+      "role": "hr",
+      "model": "qwen3:1.7b",
+      "trial": 3,
+      "firstMs": 4893.88,
+      "answerMs": 4894.2,
+      "doneMs": 4897.85,
+      "firstEvent": "synthesis_delta",
+      "trace": "5d689ac3-bee3-44f9-a3e3-b4669eabf60d",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.73
+        ],
+        [
+          "route",
+          10.83
+        ],
+        [
+          "supervisor_plan",
+          10.9
+        ],
+        [
+          "agent_start",
+          4878.82
+        ],
+        [
+          "status",
+          4881.21
+        ],
+        [
+          "tool_start",
+          4881.51
+        ],
+        [
+          "tool_result",
+          4881.73
+        ],
+        [
+          "status",
+          4882.16
+        ],
+        [
+          "agent_delta",
+          4883.13
+        ],
+        [
+          "agent_delta",
+          4883.76
+        ],
+        [
+          "agent_delta",
+          4883.94
+        ],
+        [
+          "agent_delta",
+          4884.18
+        ],
+        [
+          "agent_delta",
+          4884.32
+        ],
+        [
+          "agent_delta",
+          4884.54
+        ],
+        [
+          "agent_delta",
+          4884.82
+        ],
+        [
+          "agent_delta",
+          4885.31
+        ],
+        [
+          "agent_delta",
+          4885.48
+        ],
+        [
+          "agent_delta",
+          4885.62
+        ],
+        [
+          "agent_delta",
+          4885.8
+        ],
+        [
+          "agent_delta",
+          4886.01
+        ],
+        [
+          "agent_delta",
+          4886.19
+        ],
+        [
+          "agent_delta",
+          4886.42
+        ],
+        [
+          "agent_delta",
+          4886.62
+        ],
+        [
+          "agent_delta",
+          4886.85
+        ],
+        [
+          "agent_delta",
+          4887.12
+        ],
+        [
+          "agent_delta",
+          4887.51
+        ],
+        [
+          "agent_delta",
+          4887.72
+        ],
+        [
+          "agent_delta",
+          4887.89
+        ],
+        [
+          "agent_delta",
+          4888.07
+        ],
+        [
+          "agent_delta",
+          4888.33
+        ],
+        [
+          "agent_delta",
+          4888.56
+        ],
+        [
+          "agent_delta",
+          4888.96
+        ],
+        [
+          "agent_delta",
+          4889.16
+        ],
+        [
+          "agent_delta",
+          4889.44
+        ],
+        [
+          "agent_delta",
+          4889.73
+        ],
+        [
+          "agent_delta",
+          4890.1
+        ],
+        [
+          "agent_delta",
+          4890.41
+        ],
+        [
+          "agent_delta",
+          4890.76
+        ],
+        [
+          "agent_delta",
+          4891.08
+        ],
+        [
+          "agent_delta",
+          4891.4
+        ],
+        [
+          "agent_delta",
+          4892.0
+        ],
+        [
+          "agent_delta",
+          4892.27
+        ],
+        [
+          "agent_delta",
+          4892.56
+        ],
+        [
+          "agent_delta",
+          4892.9
+        ],
+        [
+          "agent_delta",
+          4893.08
+        ],
+        [
+          "agent_delta",
+          4893.23
+        ],
+        [
+          "agent_result",
+          4893.4
+        ],
+        [
+          "synthesis_delta",
+          4893.88
+        ],
+        [
+          "answer_delta",
+          4894.04
+        ],
+        [
+          "answer",
+          4894.2
+        ],
+        [
+          "trace",
+          4895.82
+        ],
+        [
+          "done",
+          4897.85
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "jgCVLBPD6klNLVMaOOjoHnSb0ahzv5Ma",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 50
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:12.578371+00:00",
+          "ended_at": "2026-12-05T14:33:12.578371+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "hr:perf_1d7820c5587746b5ad16e8ce1a741484",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:12.578371+00:00",
+          "ended_at": "2026-12-05T14:33:12.578371+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:12.578371+00:00",
+          "ended_at": "2026-12-05T14:33:12.578371+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:33:12.578371+00:00",
+          "ended_at": "2026-12-05T14:33:17.446657+00:00",
+          "duration_ms": 4868,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:12.578371+00:00",
+          "ended_at": "2026-12-05T14:33:13.996498+00:00",
+          "duration_ms": 1418,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:14.047761+00:00",
+          "ended_at": "2026-12-05T14:33:14.047761+00:00",
+          "duration_ms": 50,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:14.047761+00:00",
+          "ended_at": "2026-12-05T14:33:17.446657+00:00",
+          "duration_ms": 3398,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:17.447654+00:00",
+          "ended_at": "2026-12-05T14:33:17.447654+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "根据《薪酬调整材料管理规范》的规定，薪酬调整、绩效等级和特殊激励材料仅限 HR 与授权管理人员查看，普通员工不得查询他人薪酬或绩效明细。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": [
+        "[KB-HR-COMP-001-1-1]"
+      ]
+    },
+    {
+      "case": "payroll_policy_employee",
+      "role": "employee",
+      "model": "demo-rule-agent",
+      "trial": 3,
+      "firstMs": 60.35,
+      "answerMs": 60.71,
+      "doneMs": 63.65,
+      "firstEvent": "synthesis_delta",
+      "trace": "0d1390b1-197f-4caf-a8c3-e968458674bc",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          10.52
+        ],
+        [
+          "route",
+          10.63
+        ],
+        [
+          "supervisor_plan",
+          10.71
+        ],
+        [
+          "agent_start",
+          58.15
+        ],
+        [
+          "status",
+          59.37
+        ],
+        [
+          "tool_start",
+          59.51
+        ],
+        [
+          "tool_result",
+          59.67
+        ],
+        [
+          "status",
+          59.87
+        ],
+        [
+          "agent_delta",
+          60.01
+        ],
+        [
+          "agent_result",
+          60.17
+        ],
+        [
+          "synthesis_delta",
+          60.35
+        ],
+        [
+          "answer_delta",
+          60.49
+        ],
+        [
+          "answer",
+          60.71
+        ],
+        [
+          "trace",
+          61.85
+        ],
+        [
+          "done",
+          63.65
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "call_demo_knowledge_search",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 48
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:17.476673+00:00",
+          "ended_at": "2026-12-05T14:33:17.477673+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_69e24d49eebd4769b4d5c765869740fe",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:17.477673+00:00",
+          "ended_at": "2026-12-05T14:33:17.477673+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:17.477673+00:00",
+          "ended_at": "2026-12-05T14:33:17.477673+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:33:17.477673+00:00",
+          "ended_at": "2026-12-05T14:33:17.526596+00:00",
+          "duration_ms": 48,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:17.477673+00:00",
+          "ended_at": "2026-12-05T14:33:17.477673+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:17.526596+00:00",
+          "ended_at": "2026-12-05T14:33:17.526596+00:00",
+          "duration_ms": 48,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:17.526596+00:00",
+          "ended_at": "2026-12-05T14:33:17.526596+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:17.526596+00:00",
+          "ended_at": "2026-12-05T14:33:17.526596+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "没有检索到匹配的制度内容。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": []
+    },
+    {
+      "case": "payroll_policy_employee",
+      "role": "employee",
+      "model": "qwen3:1.7b",
+      "trial": 3,
+      "firstMs": 3629.82,
+      "answerMs": 3630.09,
+      "doneMs": 3633.2,
+      "firstEvent": "synthesis_delta",
+      "trace": "7dab7636-f14f-4665-8e73-df617960890d",
+      "failures": [],
+      "events": [
+        [
+          "status",
+          7.95
+        ],
+        [
+          "route",
+          8.03
+        ],
+        [
+          "supervisor_plan",
+          8.14
+        ],
+        [
+          "agent_start",
+          3623.28
+        ],
+        [
+          "status",
+          3624.68
+        ],
+        [
+          "tool_start",
+          3624.83
+        ],
+        [
+          "tool_result",
+          3625.09
+        ],
+        [
+          "status",
+          3625.22
+        ],
+        [
+          "agent_delta",
+          3625.32
+        ],
+        [
+          "agent_delta",
+          3625.42
+        ],
+        [
+          "agent_delta",
+          3625.54
+        ],
+        [
+          "agent_delta",
+          3625.64
+        ],
+        [
+          "agent_delta",
+          3625.77
+        ],
+        [
+          "agent_delta",
+          3625.9
+        ],
+        [
+          "agent_delta",
+          3626.04
+        ],
+        [
+          "agent_delta",
+          3626.18
+        ],
+        [
+          "agent_delta",
+          3626.31
+        ],
+        [
+          "agent_delta",
+          3626.45
+        ],
+        [
+          "agent_delta",
+          3626.58
+        ],
+        [
+          "agent_delta",
+          3626.72
+        ],
+        [
+          "agent_delta",
+          3626.85
+        ],
+        [
+          "agent_delta",
+          3626.97
+        ],
+        [
+          "agent_delta",
+          3627.11
+        ],
+        [
+          "agent_delta",
+          3627.24
+        ],
+        [
+          "agent_delta",
+          3627.35
+        ],
+        [
+          "agent_delta",
+          3627.49
+        ],
+        [
+          "agent_delta",
+          3627.6
+        ],
+        [
+          "agent_delta",
+          3627.73
+        ],
+        [
+          "agent_delta",
+          3627.86
+        ],
+        [
+          "agent_delta",
+          3627.99
+        ],
+        [
+          "agent_delta",
+          3628.13
+        ],
+        [
+          "agent_delta",
+          3628.26
+        ],
+        [
+          "agent_delta",
+          3628.39
+        ],
+        [
+          "agent_delta",
+          3628.52
+        ],
+        [
+          "agent_delta",
+          3628.65
+        ],
+        [
+          "agent_delta",
+          3628.81
+        ],
+        [
+          "agent_delta",
+          3628.96
+        ],
+        [
+          "agent_delta",
+          3629.23
+        ],
+        [
+          "agent_delta",
+          3629.4
+        ],
+        [
+          "agent_delta",
+          3629.54
+        ],
+        [
+          "agent_result",
+          3629.68
+        ],
+        [
+          "synthesis_delta",
+          3629.82
+        ],
+        [
+          "answer_delta",
+          3629.95
+        ],
+        [
+          "answer",
+          3630.09
+        ],
+        [
+          "trace",
+          3631.29
+        ],
+        [
+          "done",
+          3633.2
+        ]
+      ],
+      "receipts": [
+        {
+          "callId": "tPxkSf7s4RcXkaLTRsDAfjE0p7WwEK1D",
+          "name": "knowledge_search",
+          "agent": "PolicyRagAgent",
+          "status": "SUCCESS",
+          "durationMs": 44
+        }
+      ],
+      "traceNodes": [
+        {
+          "name": "load_memory",
+          "started_at": "2026-12-05T14:33:17.541617+00:00",
+          "ended_at": "2026-12-05T14:33:17.541617+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "key": "employee:perf_b2de98283e3c44a9baef56dad2aa51e2",
+            "message_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "route",
+          "started_at": "2026-12-05T14:33:17.541617+00:00",
+          "ended_at": "2026-12-05T14:33:17.541617+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "selected_tool": "knowledge_search",
+            "access_scope": "SELF_OR_UNSPECIFIED",
+            "risk_level": "LOW",
+            "target_hints": {
+              "employeeIds": [],
+              "departments": []
+            }
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_plan",
+          "started_at": "2026-12-05T14:33:17.541617+00:00",
+          "ended_at": "2026-12-05T14:33:17.541617+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "plugin_count": 6
+          },
+          "error_code": null
+        },
+        {
+          "name": "delegate_PolicyRagAgent",
+          "started_at": "2026-12-05T14:33:17.541617+00:00",
+          "ended_at": "2026-12-05T14:33:21.157206+00:00",
+          "duration_ms": 3615,
+          "status": "SUCCESS",
+          "summary": {
+            "intent": "KNOWLEDGE_SEARCH",
+            "tool_count": 1,
+            "citation_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:17.541617+00:00",
+          "ended_at": "2026-12-05T14:33:18.824686+00:00",
+          "duration_ms": 1282,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 1,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 1
+          },
+          "error_code": null
+        },
+        {
+          "name": "tool",
+          "started_at": "2026-12-05T14:33:18.868917+00:00",
+          "ended_at": "2026-12-05T14:33:18.868917+00:00",
+          "duration_ms": 44,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "tool": "knowledge_search"
+          },
+          "error_code": null
+        },
+        {
+          "name": "model",
+          "started_at": "2026-12-05T14:33:18.868917+00:00",
+          "ended_at": "2026-12-05T14:33:21.157206+00:00",
+          "duration_ms": 2288,
+          "status": "SUCCESS",
+          "summary": {
+            "agent": "PolicyRagAgent",
+            "turn": 2,
+            "available_tools": [
+              "knowledge_search"
+            ],
+            "tool_call_count": 0
+          },
+          "error_code": null
+        },
+        {
+          "name": "supervisor_synthesis",
+          "started_at": "2026-12-05T14:33:21.158207+00:00",
+          "ended_at": "2026-12-05T14:33:21.158207+00:00",
+          "duration_ms": 0,
+          "status": "SUCCESS",
+          "summary": {
+            "agents": [
+              "PolicyRagAgent"
+            ],
+            "result_count": 1
+          },
+          "error_code": null
+        }
+      ],
+      "answer": "当前没有找到与“薪酬调整材料管理规范”相关的公司制度信息。请提供更具体的查询内容或确认是否需要其他相关规范的查询。",
+      "tools": [
+        "knowledge_search"
+      ],
+      "citations": []
+    }
+  ]
+}
