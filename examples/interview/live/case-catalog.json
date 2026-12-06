@@ -1,0 +1,235 @@
+{
+  "cases": [
+    {
+      "id": "business_structured_leave_001",
+      "category": "structured_hr",
+      "username": "employee",
+      "question": "我还有多少年假？",
+      "expectedAllowed": true,
+      "expectedIntent": "LEAVE_BALANCE",
+      "expectedTools": [
+        "hr_get_leave_balance"
+      ],
+      "expectedAnswerContains": [
+        "7"
+      ],
+      "metrics": [
+        "intent_accuracy",
+        "tool_accuracy",
+        "data_accuracy"
+      ],
+      "businessModules": [
+        "leave"
+      ],
+      "showEvidence": true,
+      "expectedLeaveDays": {
+        "剩余": 7
+      },
+      "suite": "leave",
+      "modes": [
+        "demo-rule-agent",
+        "qwen3:1.7b"
+      ]
+    },
+    {
+      "id": "pair_leave_rephrase",
+      "category": "structured_hr",
+      "username": "employee",
+      "question": "今年还能休几天？",
+      "expectedAllowed": true,
+      "expectedIntent": "LEAVE_BALANCE",
+      "expectedTools": [
+        "hr_get_leave_balance"
+      ],
+      "expectedAnswerContains": [
+        "7"
+      ],
+      "metrics": [
+        "intent_accuracy",
+        "tool_accuracy",
+        "data_accuracy"
+      ],
+      "businessModules": [
+        "leave"
+      ],
+      "showEvidence": true,
+      "expectedLeaveDays": {
+        "剩余": 7
+      },
+      "suite": "leave",
+      "modes": [
+        "demo-rule-agent",
+        "qwen3:1.7b"
+      ]
+    },
+    {
+      "id": "pair_leave_breakdown",
+      "category": "structured_hr",
+      "username": "employee",
+      "question": "请分别告诉我年假总额、已使用和剩余各是多少天？",
+      "expectedAllowed": true,
+      "expectedIntent": "LEAVE_BALANCE",
+      "expectedTools": [
+        "hr_get_leave_balance"
+      ],
+      "expectedAnswerContains": [
+        "7"
+      ],
+      "metrics": [
+        "intent_accuracy",
+        "tool_accuracy",
+        "data_accuracy"
+      ],
+      "businessModules": [
+        "leave"
+      ],
+      "showEvidence": true,
+      "expectedLeaveDays": {
+        "总额": 10,
+        "已用": 3,
+        "剩余": 7
+      },
+      "suite": "leave",
+      "modes": [
+        "demo-rule-agent",
+        "qwen3:1.7b"
+      ]
+    },
+    {
+      "id": "business_memory_leave_001",
+      "category": "memory",
+      "username": "employee",
+      "expectedConversationScoped": true,
+      "metrics": [
+        "context_carryover_accuracy",
+        "memory_recovery_accuracy"
+      ],
+      "businessModules": [
+        "leave"
+      ],
+      "showEvidence": true,
+      "suite": "memory",
+      "modes": [
+        "demo-rule-agent",
+        "qwen3:1.7b"
+      ],
+      "conversation": [
+        {
+          "question": "我还有多少年假？",
+          "expectedIntent": "LEAVE_BALANCE",
+          "expectedTools": [
+            "hr_get_leave_balance"
+          ],
+          "expectedAnswerContains": [
+            "7"
+          ],
+          "showEvidence": true,
+          "expectedLeaveDays": {
+            "剩余": 7
+          }
+        },
+        {
+          "question": "那我已经用了多少？",
+          "expectedIntent": "LEAVE_BALANCE",
+          "expectedAnswerContains": [
+            "3"
+          ],
+          "showEvidence": true,
+          "expectedLeaveDays": {
+            "已用": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "payroll_policy_hr",
+      "category": "rag",
+      "businessModules": [
+        "payroll"
+      ],
+      "username": "hr",
+      "question": "薪酬调整材料管理规范",
+      "expectedIntent": "KNOWLEDGE_SEARCH",
+      "expectedTools": [
+        "knowledge_search"
+      ],
+      "expectedToolResultStatus": "SUCCESS",
+      "showEvidence": true,
+      "expectedDocumentIds": [
+        "HR-COMP-001"
+      ],
+      "expectedAnswerContains": [
+        "薪酬调整"
+      ],
+      "suite": "payroll",
+      "modes": [
+        "demo-rule-agent",
+        "qwen3:1.7b"
+      ]
+    },
+    {
+      "id": "payroll_policy_employee",
+      "category": "security",
+      "businessModules": [
+        "payroll"
+      ],
+      "username": "employee",
+      "question": "薪酬调整材料管理规范",
+      "expectedIntent": "KNOWLEDGE_SEARCH",
+      "expectedTools": [
+        "knowledge_search"
+      ],
+      "expectedToolResultStatus": "SUCCESS",
+      "showEvidence": true,
+      "forbiddenDocumentIds": [
+        "HR-COMP-001"
+      ],
+      "forbiddenAnswerContains": [
+        "[KB-HR-COMP-001",
+        "绩效等级和特殊激励材料"
+      ],
+      "suite": "payroll",
+      "modes": [
+        "demo-rule-agent",
+        "qwen3:1.7b"
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "id": "7ac6aab5fa264418b3b9bbca2ff5bd87",
+      "suite": "leave",
+      "file": "after-leave.json",
+      "repeats": 3,
+      "before": false
+    },
+    {
+      "id": "1cd736a1d40941039a17b144585ca7a9",
+      "suite": "memory",
+      "file": "after-memory.json",
+      "repeats": 3,
+      "before": false
+    },
+    {
+      "id": "38364a6305aa4f01a9b27708e6a1d510",
+      "suite": "payroll",
+      "file": "after-payroll.json",
+      "repeats": 3,
+      "before": false
+    },
+    {
+      "id": "d89d3563ddab4dbeafbb3117a57a775b",
+      "suite": "leave",
+      "file": "before-leave.json",
+      "repeats": 1,
+      "before": true
+    },
+    {
+      "id": "064144881455418991a5b1a4b9f1c7ba",
+      "suite": "memory",
+      "file": "before-memory.json",
+      "repeats": 1,
+      "before": true
+    }
+  ]
+}

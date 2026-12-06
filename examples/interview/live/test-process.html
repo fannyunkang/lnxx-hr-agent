@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HR 测试工作台</title><link rel="stylesheet" href="test-process.css"></head>
+<body><header><nav><a href="/">面试首页</a><span>/</span><a href="hr.html">HR 同题对照</a><span>/</span>测试工作台</nav>
+<h1>HR 测试工作台</h1><a class="compare" href="leave-repair.html">修复前后对照 ↗</a></header>
+<main><aside><h2>用例库 <small id="count"></small></h2><label for="search">搜索用例</label><input id="search" type="search" placeholder="名称、模块或 ID"><div id="cases"></div></aside>
+<article><section class="top"><p id="module"></p><h2 id="heading">读取用例…</h2><code id="identity"></code>
+<div class="controls"><label>实测批次<select id="batch"></select></label><label>模式<select id="model"><option value="qwen3:1.7b">Qwen3 1.7B</option><option value="demo-rule-agent">规则</option></select></label>
+<label>重复轮次<select id="trial"><option>1</option></select></label><button id="run" disabled>运行本组 · 1 次</button></div>
+<progress id="meter" aria-label="已完成的用例执行数" hidden></progress><p id="progress" role="status"></p><p id="error" role="alert"></p></section>
+<div id="tabs" aria-label="用例视图"><button data-tab="definition">用例定义</button><button data-tab="execution">执行过程</button><button data-tab="assertions">断言明细</button><button data-tab="raw">原始记录</button></div>
+<section id="panel"></section></article></main><script src="test-process.js" defer></script></body></html>

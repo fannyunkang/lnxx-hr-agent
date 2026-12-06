@@ -2,6 +2,8 @@
 
 从统一首页进入「HR 同题对照」，选择业务模块和重复次数。同一题和同一角色分别交给模型和规则流程，页面展示业务判定、严格判定、工具调用、耗时和 Trace。历史批次随代码提供。
 
+统一首页 HR 卡片的「测试用例与执行过程」提供六个原始对照场景、逐轮预期、业务与严格断言，以及 SSE、工具回执和 Trace 节点。点「运行本组」会用规则和 Qwen 对本组每个场景各执行一次，按批次进度更新，逐案完成后可检查节点。用例库由 `python examples/interview/reports/build_case_catalog.py` 从评测器的实际输入生成。只需回放归档时，可从仓库根目录运行 `python -m http.server 8770 --bind 127.0.0.1 --directory examples/interview`，打开 [测试过程页](http://127.0.0.1:8770/live/test-process.html)。
+
 ## 年假口语与追问修复
 
 从本机面试首页的 HR 卡片点击「年假修复前后对照」。克隆本仓库后也可直接打开 [离线对照页](live/leave-repair.html)，保留同目录下的 `leave-repair-data.js`。选择题目、模式和修复后轮次，展开实际回答下的工具回执和 Trace。
