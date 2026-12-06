@@ -86,7 +86,7 @@ class RecordedRunner(ev.AgentEvalRunner):
             citations=(run.answer or {}).get("citations",[]),intent=run.intent,
             trace=trace_id,
             model=(run.answer or {}).get("model"),request=request_id,conversation=conversation_id,
-            toolEvents=[{k:e["data"][k] for k in ("name","status","callId","durationMs","errorCode","arguments")
+            toolEvents=[{k:e["data"][k] for k in ("name","status","callId","durationMs","errorCode","arguments","balance")
                          if k in e["data"]} for e in run.events if e["event"] in ("tool_start","tool_result")]))
         return run
 

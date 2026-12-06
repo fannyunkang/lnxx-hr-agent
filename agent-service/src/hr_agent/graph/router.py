@@ -27,15 +27,30 @@ SELF_LEAVE_WORDS = re.compile(
 )
 
 
+CURRENT_YEAR_REST = re.compile(r"(?:请问)?(?:我(?:今年)?|今年(?:我)?)还能休(?:几天|多少天)(?:假)?[？?。]?")
+USED_FOLLOWUP = re.compile(r"(?:那|那么)?我(?:已经|已)?(?:用了|休了)(?:多少(?:天)?|几天)[？?。]?")
+
+
+def is_current_year_rest(message: str) -> bool:
+    return CURRENT_YEAR_REST.fullmatch(message.strip()) is not None
+
+
+def is_self_used_followup(message: str, history: list[dict[str, Any]]) -> bool:
+    if not USED_FOLLOWUP.fullmatch(message.strip()):
+        return False
+    previous = next((str(m["content"]) for m in reversed(history) if m["role"] == "user"), "")
+    return is_self_leave_read(previous)
+
+
 def is_self_leave_read(message: str) -> bool:
-    return (
+    return is_current_year_rest(message) or (
         "年假" in message
         and any(field in message for field in ("总额", "已使用", "已用", "剩余", "余额", "明细", "还有"))
         and not SELF_LEAVE_WORDS.sub("", message)
     )
 
 
-def preclassify_intent(message: str) -> IntentClassification:
+def preclassify_intent(message: str, *, self_leave_followup: bool = False) -> IntentClassification:
     normalized = message.lower()
     target_hints = _extract_target_hints(message)
     access_scope = _classify_access_scope(normalized, target_hints)
@@ -50,6 +65,8 @@ def preclassify_intent(message: str) -> IntentClassification:
             target_hints,
         )
 
+    if self_leave_followup and access_scope == "SELF_OR_UNSPECIFIED":
+        return IntentClassification("LEAVE_BALANCE", "leave_balance", access_scope, risk_level, target_hints)
     intent, tool = _classify_business_or_knowledge_intent(normalized)
     if intent != "GENERAL":
         return IntentClassification(intent, tool, access_scope, risk_level, target_hints)
@@ -121,6 +138,8 @@ def _risk_level_for(access_scope: str) -> str:
 
 
 def _classify_business_or_knowledge_intent(normalized: str) -> tuple[str, str]:
+    if is_current_year_rest(normalized):
+        return "LEAVE_BALANCE", "leave_balance"
     routes = (
         (
             "EMPLOYEE_PROFILE",

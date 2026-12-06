@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年假问答修复对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#183730;font:16px/1.55 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:32px 4vw}a{color:#17614d}nav{display:flex;gap:22px}h1{font-size:clamp(28px,4vw,46px);margin:24px 0 0}h2{font-size:20px;margin:.4em 0}h3{font-size:16px;margin:.8em 0 .3em}label{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}select{font:inherit;background:white;border:1px solid #94aca3;border-radius:5px;padding:6px}section{background:white;border:1px solid #c6d4ca;border-radius:10px;padding:18px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}details{margin:.6em 0;overflow-wrap:anywhere}summary{cursor:pointer;color:#145a47}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f3;padding:10px;font-size:13px}.rate{font-weight:650;color:#145a47}.answer{border-left:3px solid #87a997;padding:6px 12px}hr{border:0;border-top:1px solid #d6ded8}small{color:#415b52}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<nav><a href="/">面试首页</a><a href="hr.html">现场运行同题对照</a></nav>
+<h1>年假问答修复对照</h1><p>查看同一演示员工的原始提问、实际回答和逐轮工具回执。</p>
+<p class="rate" id="overall"></p>
+<label>用例<select id="scenario"><option value="pair_leave_rephrase">口语改写 · 剩余天数</option><option value="business_memory_leave_001">同会话追问 · 已用天数</option></select></label>
+<label>回答模式<select id="model"><option value="qwen3:1.7b">Qwen3 1.7B</option><option value="demo-rule-agent">规则</option></select></label>
+<label>修复后轮次<select id="trial"></select></label>
+<p id="explanation"></p><div class="grid" id="comparison" aria-live="polite"></div>
+</main><script src="leave-repair-data.js"></script><script>
+const el = id => document.getElementById(id);
+function node(tag, text) { const n = document.createElement(tag); n.textContent = text; return n; }
+function rate(rows, strict = false) {
+  const count = rows.filter(r => strict ? r.passed : r.business.passed).length;
+  return count + '/' + rows.length + '（' + Math.round(100 * count / rows.length) + '%）';
+}
+function detail(label, text) {
+  const block = document.createElement('details');
+  block.append(node('summary', label), node('pre', text));
+  return block;
+}
+function card(label, rows, index) {
+  const row = rows[index], panel = document.createElement('section');
+  panel.append(node('h2', label), node('p', '本用例业务通过 ' + rate(rows) + ' · 严格通过 ' + rate(rows, true)));
+  row.turns.forEach((turn, i) => {
+    panel.append(node('hr',''),node('h3','第 ' + (i + 1) + ' 轮 · ' + turn.question));
+    const answer = node('p',turn.answer); answer.className = 'answer'; panel.append(answer);
+    const receipts = turn.toolEvents.filter(e => e.status);
+    panel.append(node('small', turn.intent + ' · ' + (receipts.map(e => e.name + ' ' + e.status).join('、') || '无工具回执')));
+    panel.append(detail('预期字段与真实工具事件', JSON.stringify({fields: turn.fields, toolEvents: turn.toolEvents}, null, 2)));
+    panel.append(detail('Trace · ' + turn.trace, JSON.stringify({request:turn.request, conversation:turn.conversation, nodes:turn.traceNodes},null,2)));
+  });
+  panel.append(detail('本轮判定与严格断言', JSON.stringify({batch:row.batch,trial:row.trial,business:row.business,strict:row.passed,failures:row.failures},null,2)));
+  return panel;
+}
+function render(reset) {
+  const match = r => r.case === el('scenario').value && r.model === el('model').value;
+  const before = leaveComparison.before.filter(match), after = leaveComparison.after.filter(match);
+  if (reset) el('trial').replaceChildren(...after.map(r => new Option('第 ' + r.trial + ' 次', r.trial)));
+  el('comparison').replaceChildren(card('修复前', before, 0), card('修复后', after, el('trial').selectedIndex));
+  el('explanation').textContent = el('scenario').value === 'pair_leave_rephrase'
+    ? '预期路由为 LEAVE_BALANCE，查询本人余额后回答剩余 7 天。'
+    : '两轮共用同一会话。先问剩余，再问已用；第二轮应重新查本人余额，回答已用 3 天。';
+}
+el('overall').textContent = '两个目标用例 × 两种模式 · 业务通过率　修复前 ' + rate(leaveComparison.before) + ' → 修复后 ' + rate(leaveComparison.after);
+el('scenario').onchange = el('model').onchange = () => render(true);
+el('trial').onchange = () => render(false);
+render(true);
+</script></body></html>

@@ -2,6 +2,27 @@
 
 从统一首页进入「HR 同题对照」，选择业务模块和重复次数。同一题和同一角色分别交给模型和规则流程，页面展示业务判定、严格判定、工具调用、耗时和 Trace。历史批次随代码提供。
 
+## 年假口语与追问修复
+
+从本机面试首页的 HR 卡片点击「年假修复前后对照」。克隆本仓库后也可直接打开 [离线对照页](live/leave-repair.html)，保留同目录下的 `leave-repair-data.js`。选择题目、模式和修复后轮次，展开实际回答下的工具回执和 Trace。
+
+2026-12-06，同机、同演示账号、相同种子与原题。修复前基线每种组合 1 次，修复后每种组合 3 次。两个目标用例的业务通过从 **1/4 到 12/12**。修复后原年假组共 18/18、多轮组 6/6、薪酬权限回归 12/12 业务通过。目标用例严格断言从 1/4 到 6/12；Qwen 使用已注册的本人查询工具 `leave_balance`，原用例严格指定 `hr_get_leave_balance`。页面保留这项差异。模型冷启动超时的准备批次没有执行用例，未计入分母。
+
+“今年还能休几天？”原先落到 GENERAL，两个模式均无工具回执。修复后可识别当前本人余额的口语问法。“那我已经用了多少？”原先已路由至 LeaveAgent，但旧版 Qwen 的本人查询计划限于空历史，实际 Trace 中第二轮没有工具调用，回答为 0 天。现在结合当前会话上一条用户问题确认本人年假语境，重新查本人余额后交给模型回答。第二轮三次实测均得到成功回执，已用 3 天。新增单元用例在两轮间将已用值从 2 改为 5，检查第二轮使用新的工具数据。
+
+复跑前启动同机演示栈。在仓库根目录执行以下命令，选用新的输出目录。原用例和两种判定口径保持一致。完整批次见 [修复前后五个报告](reports/leave-repair)。
+
+```powershell
+$eval = '.agents/skills/hr-agent-eval/scripts/compare_pair.py'
+$py = 'agent-service/.venv/Scripts/python.exe'
+$batch = Join-Path 'runs' (Get-Date -Format 'yyyyMMdd-HHmmss')
+foreach ($suite in @('leave','memory','payroll')) {
+    & $py $eval --suite $suite --repeats 3 --out (Join-Path $batch $suite)
+}
+$ref = 'examples/interview/reports/leave-repair'
+& $py examples/interview/reports/build_leave_repair.py --before "$ref/before-leave.json" "$ref/before-memory.json" --after "$batch/leave/pair.json" "$batch/memory/pair.json" --out "$batch/leave-repair-data.js"
+```
+
 - [评测 Skill](../../.agents/skills/hr-agent-eval/SKILL.md) 包含用例构建与执行流程。
 - [模块用例](../../evals/datasets/business) 和 [运行器](../../evals/runners) 管理薪酬、假期等业务场景。
 - 现场评测需要先准备仓库的 HR 后端、Agent 与本机模型环境。后端使用 Java 21；本地模型启动器支持通过 `LLAMA_SERVER_EXE` 指定 llama-server 路径、通过 `OLLAMA_MODELS` 指定模型目录。启动逻辑见 [check_local.py](hr-run/check_local.py)。

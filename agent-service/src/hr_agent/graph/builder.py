@@ -11,7 +11,7 @@ from hr_agent.api.schemas import AgentRunRequest, AgentRunResponse, UserContext
 from hr_agent.config import Settings
 from hr_agent.conversation import ConversationStore
 from hr_agent.graph.multi_agent import ChildAgentSpec, load_child_agent_plugins, plan_child_agents
-from hr_agent.graph.router import is_self_leave_read, preclassify_intent
+from hr_agent.graph.router import is_current_year_rest, is_self_leave_read, is_self_used_followup, preclassify_intent
 from hr_agent.model_client import (
     ModelClient,
     ModelClientError,
@@ -113,7 +113,8 @@ class HrAgentGraph:
 
                 route_span = trace.span("route")
                 yield await self._emit(request.request_id, "status", {"stage": "ROUTING", "message": "正在识别意图"})
-                classification = preclassify_intent(request.message)
+                used_followup = is_self_used_followup(request.message, history)
+                classification = preclassify_intent(request.message, self_leave_followup=used_followup)
                 routed_intent = classification.intent
                 routed_tool = classification.selected_tool
                 trace.intent = routed_intent
@@ -170,7 +171,7 @@ class HrAgentGraph:
                 if child_agents:
                     child_results = await asyncio.gather(
                         *(
-                            self._run_child_agent(agent, request, history, selected_model, trace, trace_id)
+                            self._run_child_agent(agent, request, history, selected_model, trace, trace_id, used_followup)
                             for agent in child_agents
                         )
                     )
@@ -262,6 +263,7 @@ class HrAgentGraph:
         selected_model: str,
         trace: RunTrace,
         trace_id: str,
+        used_followup: bool = False,
     ) -> ChildAgentResult:
         events: list[AgentEvent] = []
         delegate_span = trace.span(f"delegate_{agent.name}", intent=agent.intent)
@@ -291,18 +293,16 @@ class HrAgentGraph:
         citations: list[str] = []
         seen_calls: set[str] = set()
 
-        plan_balance = (
-            selected_model.startswith("qwen")
-            and agent.intent == "LEAVE_BALANCE"
-            and "leave_balance" in agent.tool_names
-            and not history
-            and is_self_leave_read(request.message)
+        balance_tool = "leave_balance" if selected_model.startswith("qwen") else "hr_get_leave_balance"
+        plan_balance = agent.intent == "LEAVE_BALANCE" and balance_tool in agent.tool_names and (
+            used_followup or is_current_year_rest(request.message)
+            or (selected_model.startswith("qwen") and not history and is_self_leave_read(request.message))
         )
 
         for turn in range(1, self._settings.model_max_turns + 1):
             if turn == 1 and plan_balance:
-                plan = trace.span("plan_self_leave", agent=agent.name, tool="leave_balance")
-                completed = ModelCompleted("", [ToolCall(f"call_{uuid4().hex}", "leave_balance", "{}")])
+                plan = trace.span("plan_self_leave", agent=agent.name, tool=balance_tool)
+                completed = ModelCompleted("", [ToolCall(f"call_{uuid4().hex}", balance_tool, "{}")])
                 plan.finish()
             else:
                 events.append(
@@ -412,6 +412,10 @@ class HrAgentGraph:
                             "agent": agent.name,
                             "status": "SUCCESS" if result.success else "FAILED",
                             "durationMs": result.duration_ms,
+                            **({"balance": {k: result.output[k] for k in ("annualTotal", "annualUsed", "annualRemaining")
+                                             if k in result.output}}
+                               if plan_balance and result.call.name == balance_tool and result.success
+                               and isinstance(result.output, dict) else {}),
                         },
                     )
                 )
